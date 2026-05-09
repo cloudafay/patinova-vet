@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
         messages: [
           {
             role: 'system',
-            content: 'You are a medical AI assistant specializing in medical image analysis. Provide accurate, evidence-based analysis of medical images. Always recommend consulting with healthcare professionals for medical decisions.'
+            content: 'Tıbbi görüntü analizi konusunda uzman bir veteriner tıbbi AI asistanısın. Tüm yanıtlarını kesinlikle Türkçe ver. Tıbbi görüntüler için doğru, kanıta dayalı analiz sağla ve tıbbi kararlar için her zaman yetkili veteriner/sağlık profesyonellerine danışılmasını öner.'
           },
           ...messages
         ],

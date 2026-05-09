@@ -22,9 +22,9 @@ const translationMap: Record<string, Translations> = {
 
 export function useTranslations() {
   const { currentLanguage } = useLanguage();
-  const [translations, setTranslations] = useState<Translations>(translationMap.en);
-  const [isClient, setIsClient] = useState(false);
-  const [translationsLoaded, setTranslationsLoaded] = useState(false);
+  const [translations, setTranslations] = useState<Translations>(translationMap.tr);
+  const [isClient, setIsClient] = useState(true);
+  const [translationsLoaded, setTranslationsLoaded] = useState(true);
 
   useEffect(() => {
     setIsClient(true);
@@ -39,11 +39,6 @@ export function useTranslations() {
   }, [currentLanguage, isClient]);
 
   const t = (key: string, params?: Record<string, string | number>): string => {
-    // Return key if not on client side or translations not loaded yet
-    if (!isClient || !translationsLoaded) {
-      return key;
-    }
-
     const keys = key.split('.');
     let value: any = translations;
 
@@ -59,14 +54,6 @@ export function useTranslations() {
     if (typeof value !== 'string') {
       console.warn(`Translation value is not a string for key: ${key}, value:`, value);
       return key;
-    }
-
-    // Debug logging for AI treatment recommendations and assistant
-    if (key.includes('treatmentRecommendations') || key.includes('assistant')) {
-      console.log('Translating key:', key);
-      console.log('Translation result:', value);
-      console.log('Current language:', currentLanguage);
-      console.log('Translations loaded:', translationsLoaded);
     }
 
     // Replace parameters in the translation string

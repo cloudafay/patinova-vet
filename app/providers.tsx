@@ -4,12 +4,14 @@ import { SessionProvider } from 'next-auth/react';
 import { Toaster } from 'react-hot-toast';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { SettingsProvider } from './contexts/SettingsContext';
+import TurkishLocalizationGuard from './components/TurkishLocalizationGuard';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
       <LanguageProvider>
         <SettingsProvider>
+          <TurkishLocalizationGuard />
           {children}
           <Toaster 
             position="top-right"

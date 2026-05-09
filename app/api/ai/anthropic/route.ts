@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
         model: model || 'claude-3-sonnet-20240229',
         max_tokens: maxTokens || 1000,
         temperature: temperature || 0.2,
-        system: 'You are a medical AI assistant. Provide accurate, evidence-based medical information. Always recommend consulting with healthcare professionals for medical decisions.',
+        system: 'Bir veteriner tıbbi AI asistanısın. Tüm yanıtlarını kesinlikle Türkçe ver. Doğru, kanıta dayalı tıbbi bilgi sağla ve tıbbi kararlar için her zaman yetkili veteriner/sağlık profesyonellerine danışılmasını öner.',
         messages: [
           {
             role: 'user',

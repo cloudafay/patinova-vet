@@ -292,7 +292,7 @@ export class AIService {
   }
 
   private buildMedicalPrompt(request: MedicalAnalysisRequest): string {
-    return `As a medical AI assistant, analyze the following patient information and provide a comprehensive assessment in a structured format:
+    return `Bir veteriner tıbbi AI asistanı olarak aşağıdaki hasta bilgilerini analiz et ve kapsamlı değerlendirmeyi kesinlikle Türkçe, yapılandırılmış biçimde ver:
 
 Patient Profile:
 - Age: ${request.patientAge}
@@ -301,7 +301,7 @@ Patient Profile:
 - Medical History: ${request.medicalHistory.join(', ')}
 - Vital Signs: ${JSON.stringify(request.vitalSigns)}
 
-Please provide your analysis in the following structured format:
+Analizi aşağıdaki yapılandırılmış formatta Türkçe olarak sun:
 
 **POSSIBLE CONDITIONS:**
 List 2-3 most likely conditions with:
@@ -321,25 +321,25 @@ List 2-3 most likely conditions with:
 - Lifestyle modifications
 - Follow-up timeline
 
-Base your analysis on evidence-based medicine and current clinical guidelines. Be specific and actionable in your recommendations.`;
+Analizini kanıta dayalı tıp ve güncel klinik kılavuzlara dayandır. Önerilerinde net, uygulanabilir ve Türkçe ol.`;
   }
 
   private buildDrugInteractionPrompt(request: DrugInteractionRequest): string {
-    return `As a medical AI assistant, analyze potential drug interactions for the following medications:
+    return `Bir veteriner tıbbi AI asistanı olarak aşağıdaki ilaçlar için olası ilaç etkileşimlerini analiz et. Yanıtı kesinlikle Türkçe ver:
 
 Medications: ${request.medications.join(', ')}
 Patient Age: ${request.patientAge}
 Medical Conditions: ${request.medicalConditions.join(', ')}
 Allergies: ${request.allergies.join(', ')}
 
-Please provide:
+Lütfen Türkçe olarak şunları sağla:
 1. Potential drug-drug interactions
 2. Drug-disease interactions
 3. Contraindications
 4. Recommended monitoring
 5. Alternative medication suggestions
 
-Focus on clinically significant interactions and provide evidence-based recommendations.`;
+Klinik açıdan anlamlı etkileşimlere odaklan ve kanıta dayalı öneriler ver.`;
   }
 
   // Helper functions to check vision capabilities
@@ -453,12 +453,12 @@ Focus on clinically significant interactions and provide evidence-based recommen
   }
 
   private buildImageAnalysisPrompt(request: ImageAnalysisRequest): string {
-    return `As a medical AI assistant, analyze the following medical image and provide a comprehensive assessment:
+    return `Bir veteriner tıbbi AI asistanı olarak aşağıdaki tıbbi görüntüyü analiz et ve kapsamlı değerlendirmeyi kesinlikle Türkçe ver:
 
 Image Type: ${request.imageType}
 Analysis Type: ${request.analysisType}
 
-Please provide your analysis in the following structured format:
+Analizi aşağıdaki yapılandırılmış formatta Türkçe olarak sun:
 
 **OVERALL ASSESSMENT:**
 - Assessment: [Normal/Abnormal/Uncertain]
@@ -476,7 +476,7 @@ Please provide your analysis in the following structured format:
 - Additional imaging or tests suggested
 - Consultation recommendations
 
-Base your analysis on medical imaging best practices and current clinical guidelines. Be specific and actionable in your recommendations.`;
+Analizini tıbbi görüntüleme en iyi uygulamaları ve güncel klinik kılavuzlara dayandır. Önerilerinde net, uygulanabilir ve Türkçe ol.`;
   }
 
   private estimateTokens(text: string): number {
@@ -487,7 +487,7 @@ Base your analysis on medical imaging best practices and current clinical guidel
   async testModelConnection(modelId: string): Promise<boolean> {
     try {
       const response = await this.generateText({
-        prompt: 'Test connection - respond with "OK"',
+        prompt: 'Bağlantı testi - yalnızca "OK" yanıtını ver',
         modelId,
         maxTokens: 10,
         temperature: 0

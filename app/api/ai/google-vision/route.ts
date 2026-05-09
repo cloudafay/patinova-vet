@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
           {
             parts: [
               {
-                text: `You are a medical AI assistant specializing in medical image analysis. Analyze this ${imageType} image for ${analysisType}.
+                text: `Tıbbi görüntü analizi konusunda uzman bir veteriner tıbbi AI asistanısın. Bu ${imageType} görüntüsünü ${analysisType} için analiz et. Tüm yanıtını kesinlikle Türkçe ver.
 
 Please provide:
 1. Image quality assessment
@@ -37,7 +37,7 @@ Please provide:
 4. Clinical significance
 5. Recommendations for further imaging or consultation
 
-Important: This is for educational purposes only. Always consult with qualified healthcare professionals for medical diagnosis and treatment decisions.`
+Önemli: Bu yalnızca eğitim amaçlıdır. Tıbbi tanı ve tedavi kararları için her zaman nitelikli veteriner/sağlık profesyonellerine danışın.`
               },
               {
                 inline_data: {

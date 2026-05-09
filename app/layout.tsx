@@ -6,8 +6,8 @@ import { Providers } from "./providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AI Vet - Veterinary Clinic Management System",
-  description: "Comprehensive AI-powered practice management software for veterinary professionals",
+  title: "PatiNova Vet - Veteriner Klinik Yönetim Sistemi",
+  description: "Veteriner profesyonelleri için kapsamlı AI destekli klinik yönetim yazılımı",
 };
 
 export default function RootLayout({
@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body className={inter.className}>
         <Providers>
           <div className="min-h-screen bg-gray-50">
