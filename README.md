@@ -1,4 +1,4 @@
-# AI Vet - Veterinary Clinic Management System
+# PatiNova Vet - Veterinary Clinic Management System
 
 A comprehensive, AI-powered veterinary clinic management software built with Next.js, TypeScript, and Tailwind CSS. This system provides veterinary professionals with tools to manage pets, owners, appointments, medical reports, and access AI-powered veterinary assistance.
 
