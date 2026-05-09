@@ -61,12 +61,12 @@ interface SettingsContextType {
 
 const defaultSettings: Settings = {
   systemTitle: '',
-  systemDescription: 'Practice Management System',
-  currency: 'USD',
-  timezone: 'UTC',
-  dateFormat: 'MM/DD/YYYY',
-  timeFormat: '12h',
-  language: 'en',
+  systemDescription: 'Klinik Yönetim Sistemi',
+  currency: 'TRY',
+  timezone: 'Europe/Istanbul',
+  dateFormat: 'DD.MM.YYYY',
+  timeFormat: '24h',
+  language: 'tr',
   theme: 'light',
   emailNotifications: true,
   smsNotifications: false,

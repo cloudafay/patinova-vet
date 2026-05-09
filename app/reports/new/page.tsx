@@ -111,7 +111,7 @@ export default function NewReportPage() {
 
     // Basic validation
     if (!formData.petId || !formData.reportType || !formData.findings) {
-      setError('Please fill in all required fields (Patient, Report Type, and Findings)');
+      setError('Lütfen zorunlu alanları doldurun (Hayvan, Rapor Türü ve Bulgular)');
       setSubmitting(false);
       return;
     }
@@ -123,12 +123,12 @@ export default function NewReportPage() {
         reportType: formData.reportType,
         reportDate: new Date().toISOString(), // Add report date
         findings: formData.findings,
-        diagnosis: formData.diagnosis || 'Pending diagnosis',
-        recommendations: formData.recommendations || 'Pending recommendations',
+        diagnosis: formData.diagnosis || 'Teşhis bekleniyor',
+        recommendations: formData.recommendations || 'Öneriler bekleniyor',
         status: formData.status === 'in progress' ? 'in-progress' : formData.status, // Fix status enum
         priority: formData.priority === 'normal' ? 'medium' : formData.priority, // Fix priority enum
         notes: formData.notes || '',
-        vetName: formData.vetName || 'Dr. Demo User',
+        vetName: formData.vetName || 'Demo Veteriner',
         doctorId: 'default-doctor-id' // Will be overridden by session in API if available
       };
 
@@ -143,7 +143,7 @@ export default function NewReportPage() {
       const responseData = await response.json();
 
       if (response.ok) {
-        setSuccess('Report created successfully!');
+        setSuccess('Rapor başarıyla oluşturuldu!');
         // Reset form
         setFormData({
         petId: '',
@@ -162,13 +162,13 @@ export default function NewReportPage() {
         setActiveSection('pet');
       } else {
         // Show detailed error message
-        const errorMessage = responseData.message || responseData.error || 'Failed to create report';
-        const errorDetails = responseData.details ? ` Details: ${responseData.details.join(', ')}` : '';
+        const errorMessage = responseData.message || responseData.error || 'Rapor oluşturulamadı';
+        const errorDetails = responseData.details ? ` Detaylar: ${responseData.details.join(', ')}` : '';
         setError(errorMessage + errorDetails);
         console.error('Report creation error:', responseData);
       }
     } catch (err) {
-      setError('An error occurred. Please try again.');
+      setError('Bir hata oluştu. Lütfen tekrar deneyin.');
       console.error('Error creating report:', err);
     } finally {
       setSubmitting(false);
@@ -176,45 +176,45 @@ export default function NewReportPage() {
   };
 
   const sections = [
-    { id: 'pet', label: 'Pet Info', icon: User },
-    { id: 'report', label: 'Report Details', icon: FileText },
-    { id: 'additional', label: 'Additional Info', icon: Stethoscope }
+    { id: 'pet', label: 'Hayvan Bilgisi', icon: User },
+    { id: 'report', label: 'Rapor Detayları', icon: FileText },
+    { id: 'additional', label: 'Ek Bilgi', icon: Stethoscope }
   ];
 
   const reportTypes = [
-    { label: 'Laboratory', value: 'lab' },
-    { label: 'Radiology', value: 'imaging' },
-    { label: 'Cardiology', value: 'diagnostic' },
-    { label: 'Pathology', value: 'diagnostic' },
-    { label: 'Neurology', value: 'diagnostic' },
-    { label: 'Orthopedics', value: 'diagnostic' },
-    { label: 'General Medicine', value: 'diagnostic' },
-    { label: 'Surgery', value: 'treatment' },
-    { label: 'Emergency', value: 'treatment' },
-    { label: 'Follow-up', value: 'follow-up' }
+    { label: 'Laboratuvar', value: 'lab' },
+    { label: 'Radyoloji', value: 'imaging' },
+    { label: 'Kardiyoloji', value: 'diagnostic' },
+    { label: 'Patoloji', value: 'diagnostic' },
+    { label: 'Nöroloji', value: 'diagnostic' },
+    { label: 'Ortopedi', value: 'diagnostic' },
+    { label: 'Genel Tıp', value: 'diagnostic' },
+    { label: 'Ameliyat', value: 'treatment' },
+    { label: 'Acil', value: 'treatment' },
+    { label: 'Kontrol', value: 'follow-up' }
   ];
 
   const departments = [
-    'General Medicine',
-    'Cardiology',
-    'Radiology',
-    'Laboratory',
-    'Pathology',
-    'Neurology',
-    'Orthopedics',
-    'Surgery',
-    'Emergency',
-    'Pediatrics',
-    'Gynecology',
-    'Other'
+    'Genel Tıp',
+    'Kardiyoloji',
+    'Radyoloji',
+    'Laboratuvar',
+    'Patoloji',
+    'Nöroloji',
+    'Ortopedi',
+    'Ameliyat',
+    'Acil',
+    'Pediatri',
+    'Jinekoloji',
+    'Diğer'
   ];
 
   if (loading) {
     return (
       <ProtectedRoute>
         <SidebarLayout 
-          title="Create New Report" 
-          description="Add a new medical report to the system."
+          title="Yeni Rapor Oluştur"
+          description="Sisteme yeni bir tıbbi rapor ekleyin."
         >
           <div className="flex items-center justify-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
@@ -227,8 +227,8 @@ export default function NewReportPage() {
   return (
     <ProtectedRoute>
       <SidebarLayout 
-        title="Create New Report" 
-        description="Add a new medical report to the system."
+        title="Yeni Rapor Oluştur"
+        description="Sisteme yeni bir tıbbi rapor ekleyin."
       >
         <div className="max-w-4xl mx-auto">
           {/* Header */}
@@ -238,9 +238,9 @@ export default function NewReportPage() {
               className="inline-flex items-center text-sm text-blue-600 hover:text-blue-800 mb-4"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Reports
+              Raporlara Dön
             </Link>
-            <h1 className="text-2xl font-bold text-gray-900">Create New Report</h1>
+            <h1 className="text-2xl font-bold text-gray-900">Yeni Rapor Oluştur</h1>
           </div>
 
           {/* Progress Steps */}
@@ -291,11 +291,11 @@ export default function NewReportPage() {
             {/* Patient Information Section */}
             {activeSection === 'pet' && (
               <div className="bg-white rounded-lg shadow p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Patient Information</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Hayvan Bilgileri</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="petId" className="block text-sm font-medium text-gray-700 mb-2">
-                      Select Pet *
+                      Hayvan Seç *
                     </label>
                     <select
                       id="petId"
@@ -305,10 +305,10 @@ export default function NewReportPage() {
                       required
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     >
-                      <option value="">Choose a pet</option>
+                      <option value="">Bir hayvan seçin</option>
                       {pets.map((pet) => (
                         <option key={pet._id} value={pet._id}>
-                          {pet.name} ({pet.petId || pet._id}) - {pet.species} - Owner: {pet.ownerName}
+                          {pet.name} ({pet.petId || pet._id}) - {pet.species} - Sahip: {pet.ownerName}
                         </option>
                       ))}
                     </select>
@@ -316,7 +316,7 @@ export default function NewReportPage() {
                   
                   <div>
                     <label htmlFor="petName" className="block text-sm font-medium text-gray-700 mb-2">
-                      Pet Name
+                      Hayvan Adı
                     </label>
                     <input
                       type="text"
@@ -336,7 +336,7 @@ export default function NewReportPage() {
                     disabled={!formData.petId}
                     className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Next: Report Details
+                    Sonraki: Rapor Detayları
                   </button>
                 </div>
               </div>
@@ -345,12 +345,12 @@ export default function NewReportPage() {
             {/* Report Details Section */}
             {activeSection === 'report' && (
               <div className="bg-white rounded-lg shadow p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Report Details</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Rapor Detayları</h3>
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label htmlFor="reportType" className="block text-sm font-medium text-gray-700 mb-2">
-                        Report Type *
+                        Rapor Türü *
                       </label>
                       <select
                         id="reportType"
@@ -360,7 +360,7 @@ export default function NewReportPage() {
                         required
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       >
-                        <option value="">Select report type</option>
+                        <option value="">Rapor türü seçin</option>
                         {reportTypes.map((type) => (
                           <option key={type.value} value={type.value}>
                             {type.label}
@@ -371,7 +371,7 @@ export default function NewReportPage() {
                     
                     <div>
                       <label htmlFor="status" className="block text-sm font-medium text-gray-700 mb-2">
-                        Status
+                        Durum
                       </label>
                       <select
                         id="status"
@@ -380,17 +380,17 @@ export default function NewReportPage() {
                         onChange={handleInputChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       >
-                        <option value="pending">Pending</option>
-                        <option value="in-progress">In Progress</option>
-                        <option value="completed">Completed</option>
-                        <option value="reviewed">Reviewed</option>
+                        <option value="pending">Beklemede</option>
+                        <option value="in-progress">Devam ediyor</option>
+                        <option value="completed">Tamamlandı</option>
+                        <option value="reviewed">İncelendi</option>
                       </select>
                     </div>
                   </div>
 
                   <div>
                     <label htmlFor="findings" className="block text-sm font-medium text-gray-700 mb-2">
-                      Findings *
+                      Bulgular *
                     </label>
                     <textarea
                       id="findings"
@@ -400,13 +400,13 @@ export default function NewReportPage() {
                       required
                       rows={4}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Enter the findings of the examination or test..."
+                      placeholder="Muayene veya test bulgularını girin..."
                     />
                   </div>
 
                   <div>
                     <label htmlFor="diagnosis" className="block text-sm font-medium text-gray-700 mb-2">
-                      Diagnosis
+                      Teşhis
                     </label>
                     <textarea
                       id="diagnosis"
@@ -415,13 +415,13 @@ export default function NewReportPage() {
                       onChange={handleInputChange}
                       rows={3}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Enter the diagnosis..."
+                      placeholder="Teşhisi girin..."
                     />
                   </div>
 
                   <div>
                     <label htmlFor="recommendations" className="block text-sm font-medium text-gray-700 mb-2">
-                      Recommendations
+                      Öneriler
                     </label>
                     <textarea
                       id="recommendations"
@@ -430,7 +430,7 @@ export default function NewReportPage() {
                       onChange={handleInputChange}
                       rows={3}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Enter treatment recommendations..."
+                      placeholder="Tedavi önerilerini girin..."
                     />
                   </div>
                 </div>
@@ -441,7 +441,7 @@ export default function NewReportPage() {
                     onClick={() => setActiveSection('pet')}
                     className="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50"
                   >
-                    Previous
+                    Önceki
                   </button>
                   <button
                     type="button"
@@ -449,7 +449,7 @@ export default function NewReportPage() {
                     disabled={!formData.reportType || !formData.findings}
                     className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Next: Additional Info
+                    Sonraki: Ek Bilgi
                   </button>
                 </div>
               </div>
@@ -458,12 +458,12 @@ export default function NewReportPage() {
             {/* Additional Information Section */}
             {activeSection === 'additional' && (
               <div className="bg-white rounded-lg shadow p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Additional Information</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Ek Bilgiler</h3>
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                       <label htmlFor="priority" className="block text-sm font-medium text-gray-700 mb-2">
-                        Priority
+                        Öncelik
                       </label>
                       <select
                         id="priority"
@@ -472,16 +472,16 @@ export default function NewReportPage() {
                         onChange={handleInputChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       >
-                        <option value="low">Low</option>
-                        <option value="medium">Medium</option>
-                        <option value="high">High</option>
-                        <option value="urgent">Urgent</option>
+                        <option value="low">Düşük</option>
+                        <option value="medium">Orta</option>
+                        <option value="high">Yüksek</option>
+                        <option value="urgent">Acil</option>
                       </select>
                     </div>
                     
                     <div>
                       <label htmlFor="department" className="block text-sm font-medium text-gray-700 mb-2">
-                        Department
+                        Departman
                       </label>
                       <select
                         id="department"
@@ -490,7 +490,7 @@ export default function NewReportPage() {
                         onChange={handleInputChange}
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                       >
-                        <option value="">Select department</option>
+                        <option value="">Departman seçin</option>
                         {departments.map((dept) => (
                           <option key={dept} value={dept}>
                             {dept}
@@ -502,7 +502,7 @@ export default function NewReportPage() {
 
                   <div>
                     <label htmlFor="notes" className="block text-sm font-medium text-gray-700 mb-2">
-                      Additional Notes
+                      Ek Notlar
                     </label>
                     <textarea
                       id="notes"
@@ -511,13 +511,13 @@ export default function NewReportPage() {
                       onChange={handleInputChange}
                       rows={3}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                      placeholder="Any additional notes or comments..."
+                      placeholder="Ek not veya yorumları girin..."
                     />
                   </div>
 
                   <div>
                     <label htmlFor="attachments" className="block text-sm font-medium text-gray-700 mb-2">
-                      Attachments
+                      Ekler
                     </label>
                     <input
                       type="file"
@@ -528,7 +528,7 @@ export default function NewReportPage() {
                       accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
                     />
                     <p className="text-sm text-gray-500 mt-1">
-                      Supported formats: PDF, DOC, DOCX, JPG, PNG
+                      Desteklenen formatlar: PDF, DOC, DOCX, JPG, PNG
                     </p>
                     
                     {formData.attachments.length > 0 && (
@@ -541,7 +541,7 @@ export default function NewReportPage() {
                               onClick={() => removeAttachment(index)}
                               className="text-red-600 hover:text-red-800"
                             >
-                              Remove
+                              Kaldır
                             </button>
                           </div>
                         ))}
@@ -556,7 +556,7 @@ export default function NewReportPage() {
                     onClick={() => setActiveSection('report')}
                     className="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50"
                   >
-                    Previous
+                    Önceki
                   </button>
                   <button
                     type="submit"
@@ -566,12 +566,12 @@ export default function NewReportPage() {
                     {submitting ? (
                       <>
                         <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                        Creating...
+                        Oluşturuluyor...
                       </>
                     ) : (
                       <>
                         <Save className="h-4 w-4 mr-2" />
-                        Create Report
+                        Rapor Oluştur
                       </>
                     )}
                   </button>

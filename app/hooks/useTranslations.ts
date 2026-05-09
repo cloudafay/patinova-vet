@@ -8,6 +8,7 @@ import enTranslations from '../../messages/en.json';
 import trTranslations from '../../messages/tr.json';
 import esTranslations from '../../messages/es.json';
 import frTranslations from '../../messages/fr.json';
+import { translateTurkishUiText } from '../lib/turkish-localization';
 
 interface Translations {
   [key: string]: any;
@@ -57,13 +58,13 @@ export function useTranslations() {
     }
 
     // Replace parameters in the translation string
-    if (params) {
-      return value.replace(/\{(\w+)\}/g, (match, paramKey) => {
+    const translatedValue = params
+      ? value.replace(/\{(\w+)\}/g, (match, paramKey) => {
         return params[paramKey]?.toString() || match;
-      });
-    }
+      })
+      : value;
 
-    return value;
+    return currentLanguage === 'tr' ? translateTurkishUiText(translatedValue) : translatedValue;
   };
 
   return { t, currentLanguage, isClient, translationsLoaded };

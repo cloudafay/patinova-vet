@@ -63,36 +63,36 @@ const settingsSchema = new mongoose.Schema<ISettings>(
     systemDescription: {
       type: String,
       required: true,
-      default: 'Practice Management System',
+      default: 'Klinik Yönetim Sistemi',
       trim: true,
     },
     currency: {
       type: String,
       required: true,
-      default: 'USD',
+      default: 'TRY',
       trim: true,
     },
     timezone: {
       type: String,
       required: true,
-      default: 'UTC',
+      default: 'Europe/Istanbul',
       trim: true,
     },
     dateFormat: {
       type: String,
       required: true,
-      default: 'MM/DD/YYYY',
+      default: 'DD.MM.YYYY',
       trim: true,
     },
     timeFormat: {
       type: String,
       enum: ['12h', '24h'],
-      default: '12h',
+      default: '24h',
     },
     language: {
       type: String,
       required: true,
-      default: 'en',
+      default: 'tr',
       trim: true,
     },
     theme: {

@@ -136,7 +136,7 @@ export default function AIVoiceInputPage() {
             const recognition = new SpeechRecognition();
             recognition.continuous = true;
             recognition.interimResults = true;
-            recognition.lang = 'en-US';
+            recognition.lang = 'tr-TR';
 
             let isStillRecording = true; // Track recording state locally
 
@@ -315,14 +315,14 @@ export default function AIVoiceInputPage() {
 
       if (!model) {
         // If no model, show raw transcription
-        setTranscription(transcribedText || 'No speech detected.');
+        setTranscription(transcribedText || 'Konuşma algılanmadı.');
         setIsProcessing(false);
         return;
       }
 
       // Format the transcribed text with AI
       const result = await aiService.generateText({
-        prompt: `Please format the following transcribed medical voice note into a well-structured medical documentation. Make it professional and organized. Keep all important medical information:\n\n${transcribedText}`,
+        prompt: `Aşağıdaki sesli tıbbi not dökümünü iyi yapılandırılmış, profesyonel ve düzenli bir Türkçe tıbbi dokümantasyona dönüştür. Tüm önemli tıbbi bilgileri koru:\n\n${transcribedText}`,
         modelId: model.id,
         maxTokens: 500
       });
@@ -331,7 +331,7 @@ export default function AIVoiceInputPage() {
         setTranscription(result.content);
       } else {
         // If AI formatting fails, show raw transcription
-        setTranscription(transcribedText || 'No speech detected. Please try again.');
+        setTranscription(transcribedText || 'Konuşma algılanmadı. Lütfen tekrar deneyin.');
       }
     } catch (error) {
       console.error('Error formatting transcription:', error);
@@ -366,11 +366,11 @@ export default function AIVoiceInputPage() {
       }
 
       // Note: Web Speech API is not available, show message
-      setTranscription('Speech recognition is not available in this browser. Please use Chrome, Edge, or Safari for voice transcription. The audio was recorded but cannot be transcribed without browser speech recognition support.');
+      setTranscription('Bu tarayıcıda konuşma tanıma kullanılamıyor. Ses kaydedildi ancak tarayıcı konuşma tanıma desteği olmadan metne dönüştürülemez.');
       setIsProcessing(false);
     } catch (error) {
       console.error('Error during audio transcription:', error);
-      setTranscription(`Transcription error: ${error instanceof Error ? error.message : 'Unknown error'}. Please check your AI model configuration.`);
+      setTranscription(`Transkripsiyon hatası: ${error instanceof Error ? error.message : 'Bilinmeyen hata'}. Lütfen Yapay Zeka model yapılandırmasını kontrol edin.`);
       setIsProcessing(false);
     }
   };
@@ -409,7 +409,7 @@ export default function AIVoiceInputPage() {
       console.error('Error toggling recording:', error);
       alert(t('ai.voiceInput.recordingError', { 
         action: mediaRecorder.state === 'recording' ? t('ai.voiceInput.stopping') : t('ai.voiceInput.starting'),
-        error: error instanceof Error ? error.message : 'Unknown error'
+        error: error instanceof Error ? error.message : 'Bilinmeyen hata'
       }));
     }
   };
@@ -773,7 +773,7 @@ export default function AIVoiceInputPage() {
                               body: JSON.stringify({
                                 patientId: selectedPetId,
                                 type: 'voice-transcription',
-                                title: `${t('ai.voiceInput.voiceTranscription')} - ${new Date().toLocaleDateString()}`,
+                                title: `${t('ai.voiceInput.voiceTranscription')} - ${new Date().toLocaleDateString('tr-TR')}`,
                                 content: transcription,
                                 aiModel: activeModel ? {
                                   id: activeModel.id,
@@ -787,7 +787,7 @@ export default function AIVoiceInputPage() {
                               alert(t('ai.voiceInput.transcriptionSavedSuccessfully'));
                             } else {
                               const errorData = await response.json();
-                              alert(t('ai.voiceInput.failedToSaveTranscription', { error: errorData.error || 'Unknown error' }));
+                              alert(t('ai.voiceInput.failedToSaveTranscription', { error: errorData.error || 'Bilinmeyen hata' }));
                             }
                           } catch (error) {
                             console.error('Error saving transcription:', error);

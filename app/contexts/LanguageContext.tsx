@@ -12,10 +12,10 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 const availableLanguages = [
-  { code: 'en', name: 'English', flag: '🇺🇸' },
+  { code: 'en', name: 'İngilizce', flag: '🇺🇸' },
   { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
-  { code: 'es', name: 'Español', flag: '🇪🇸' },
-  { code: 'fr', name: 'Français', flag: '🇫🇷' }
+  { code: 'es', name: 'İspanyolca', flag: '🇪🇸' },
+  { code: 'fr', name: 'Fransızca', flag: '🇫🇷' }
 ];
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { 
+import {
   FileText, 
   Plus, 
   Search, 
@@ -15,6 +15,75 @@ import {
 import ProtectedRoute from '../protected-route';
 import SidebarLayout from '../components/sidebar-layout';
 import { useTranslations } from '../hooks/useTranslations';
+
+const reportTypeLabels: Record<string, string> = {
+  lab: 'Laboratuvar',
+  laboratory: 'Laboratuvar',
+  imaging: 'Görüntüleme',
+  diagnostic: 'Tanı',
+  treatment: 'Tedavi',
+  'follow-up': 'Kontrol',
+  vaccination: 'Aşı',
+  surgery: 'Ameliyat',
+  dental: 'Diş',
+};
+
+const reportStatusLabels: Record<string, string> = {
+  pending: 'Beklemede',
+  'in-progress': 'Devam ediyor',
+  'in progress': 'Devam ediyor',
+  completed: 'Tamamlandı',
+  reviewed: 'İncelendi',
+};
+
+const priorityLabels: Record<string, string> = {
+  low: 'Düşük',
+  medium: 'Orta',
+  high: 'Yüksek',
+  urgent: 'Acil',
+  normal: 'Normal',
+};
+
+const reportTypeOptions = [
+  { value: 'lab', label: 'Laboratuvar' },
+  { value: 'imaging', label: 'Görüntüleme' },
+  { value: 'diagnostic', label: 'Tanı' },
+  { value: 'treatment', label: 'Tedavi' },
+  { value: 'follow-up', label: 'Kontrol' },
+  { value: 'vaccination', label: 'Aşı' },
+  { value: 'surgery', label: 'Ameliyat' },
+  { value: 'dental', label: 'Diş' },
+];
+
+const reportStatusOptions = [
+  { value: 'pending', label: 'Beklemede' },
+  { value: 'in-progress', label: 'Devam ediyor' },
+  { value: 'completed', label: 'Tamamlandı' },
+  { value: 'reviewed', label: 'İncelendi' },
+];
+
+function normalizeValue(value?: string) {
+  return value?.trim().toLowerCase() || '';
+}
+
+function getReportTypeLabel(type?: string) {
+  const normalized = normalizeValue(type);
+  return reportTypeLabels[normalized] || type || 'Bilinmiyor';
+}
+
+function getReportStatusLabel(status?: string) {
+  const normalized = normalizeValue(status);
+  return reportStatusLabels[normalized] || status || 'Bilinmiyor';
+}
+
+function getPriorityLabel(priority?: string) {
+  const normalized = normalizeValue(priority);
+  return priorityLabels[normalized] || priority || 'Normal';
+}
+
+function formatDate(date?: string) {
+  return date ? new Date(date).toLocaleDateString('tr-TR') : 'Yok';
+}
 
 export default function ReportsPage() {
   const { t, translationsLoaded } = useTranslations();
@@ -48,8 +117,8 @@ export default function ReportsPage() {
     const matchesSearch = report.findings?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          report.petName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          report.vetName?.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesType = filterType === 'all' || report.reportType?.toLowerCase() === filterType.toLowerCase();
-    const matchesStatus = filterStatus === 'all' || report.status?.toLowerCase() === filterStatus.toLowerCase();
+    const matchesType = filterType === 'all' || normalizeValue(report.reportType) === filterType;
+    const matchesStatus = filterStatus === 'all' || normalizeValue(report.status) === filterStatus;
     return matchesSearch && matchesType && matchesStatus;
   });
 
@@ -62,7 +131,10 @@ export default function ReportsPage() {
       case 'pending':
         return 'bg-yellow-100 text-yellow-800';
       case 'in progress':
+      case 'in-progress':
         return 'bg-blue-100 text-blue-800';
+      case 'reviewed':
+        return 'bg-indigo-100 text-indigo-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -73,13 +145,23 @@ export default function ReportsPage() {
     
     switch (type.toLowerCase()) {
       case 'laboratory':
+      case 'lab':
         return 'bg-blue-100 text-blue-800';
       case 'radiology':
+      case 'imaging':
         return 'bg-purple-100 text-purple-800';
       case 'cardiology':
         return 'bg-red-100 text-red-800';
       case 'pathology':
+      case 'diagnostic':
         return 'bg-orange-100 text-orange-800';
+      case 'dental':
+        return 'bg-cyan-100 text-cyan-800';
+      case 'treatment':
+      case 'surgery':
+      case 'vaccination':
+      case 'follow-up':
+        return 'bg-emerald-100 text-emerald-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -94,6 +176,8 @@ export default function ReportsPage() {
       case 'high':
         return 'bg-orange-100 text-orange-800';
       case 'normal':
+      case 'medium':
+      case 'low':
         return 'bg-green-100 text-green-800';
       default:
         return 'bg-gray-100 text-gray-800';
@@ -118,16 +202,16 @@ export default function ReportsPage() {
       
       // Set document properties
       doc.setProperties({
-        title: `Medical Report - ${report.reportType || 'Report'}`,
-        subject: `Medical Report for ${report.petName}`,
-        author: report.vetName || 'Medical Staff',
-        creator: 'AI-Doc Medical System'
+        title: `Tıbbi Rapor - ${getReportTypeLabel(report.reportType)}`,
+        subject: `${report.petName || 'Hayvan'} için tıbbi rapor`,
+        author: report.vetName || 'Tıbbi Personel',
+        creator: 'PatiNova Vet Klinik Sistemi'
       });
       
       // Add header
       doc.setFontSize(20);
       doc.setTextColor(44, 62, 80);
-      doc.text('MEDICAL REPORT', 105, 20, { align: 'center' });
+      doc.text('TIBBI RAPOR', 105, 20, { align: 'center' });
       
       // Add line separator
       doc.setDrawColor(52, 152, 219);
@@ -143,60 +227,60 @@ export default function ReportsPage() {
       // Report Type and Date
       doc.setFontSize(14);
       doc.setTextColor(41, 128, 185);
-      doc.text('Report Information', 20, yPosition);
+      doc.text('Rapor Bilgileri', 20, yPosition);
       yPosition += 10;
       
       doc.setFontSize(10);
       doc.setTextColor(52, 73, 94);
-      doc.text(`Report Type: ${report.reportType || 'N/A'}`, 20, yPosition);
+      doc.text(`Rapor Turu: ${getReportTypeLabel(report.reportType)}`, 20, yPosition);
       yPosition += 7;
-      doc.text(`Report Date: ${report.reportDate ? new Date(report.reportDate).toLocaleDateString() : 'N/A'}`, 20, yPosition);
+      doc.text(`Rapor Tarihi: ${formatDate(report.reportDate)}`, 20, yPosition);
       yPosition += 7;
-      doc.text(`Status: ${report.status || 'N/A'}`, 20, yPosition);
+      doc.text(`Durum: ${getReportStatusLabel(report.status)}`, 20, yPosition);
       yPosition += 7;
-      doc.text(`Priority: ${report.priority || 'N/A'}`, 20, yPosition);
+      doc.text(`Oncelik: ${getPriorityLabel(report.priority)}`, 20, yPosition);
       yPosition += 15;
       
       // Patient Information
       doc.setFontSize(14);
       doc.setTextColor(41, 128, 185);
-      doc.text('Patient Information', 20, yPosition);
+      doc.text('Hayvan Bilgileri', 20, yPosition);
       yPosition += 10;
       
       doc.setFontSize(10);
       doc.setTextColor(52, 73, 94);
-      doc.text(`Pet Name: ${report.petName || 'N/A'}`, 20, yPosition);
+      doc.text(`Hayvan Adi: ${report.petName || 'Yok'}`, 20, yPosition);
       yPosition += 7;
-      doc.text(`Pet ID: ${report.petId || 'N/A'}`, 20, yPosition);
+      doc.text(`Hayvan No: ${report.petId || 'Yok'}`, 20, yPosition);
       yPosition += 15;
       
       // Doctor Information
       doc.setFontSize(14);
       doc.setTextColor(41, 128, 185);
-      doc.text('Doctor Information', 20, yPosition);
+      doc.text('Doktor Bilgileri', 20, yPosition);
       yPosition += 10;
       
       doc.setFontSize(10);
       doc.setTextColor(52, 73, 94);
-      doc.text(`Veterinarian: ${report.vetName || 'N/A'}`, 20, yPosition);
+      doc.text(`Veteriner: ${report.vetName || 'Yok'}`, 20, yPosition);
       yPosition += 7;
-      doc.text(`Doctor ID: ${report.doctorId || 'N/A'}`, 20, yPosition);
+      doc.text(`Doktor No: ${report.doctorId || 'Yok'}`, 20, yPosition);
       yPosition += 15;
       
       // Medical Information
       doc.setFontSize(14);
       doc.setTextColor(41, 128, 185);
-      doc.text('Medical Information', 20, yPosition);
+      doc.text('Tibbi Bilgiler', 20, yPosition);
       yPosition += 10;
       
       // Findings
       doc.setFontSize(12);
       doc.setTextColor(52, 73, 94);
-      doc.text('Findings:', 20, yPosition);
+      doc.text('Bulgular:', 20, yPosition);
       yPosition += 7;
       
       doc.setFontSize(10);
-      const findings = report.findings || 'No findings recorded';
+      const findings = report.findings || 'Kayitli bulgu yok';
       const findingsLines = doc.splitTextToSize(findings, 170);
       doc.text(findingsLines, 20, yPosition);
       yPosition += (findingsLines.length * 5) + 10;
@@ -205,7 +289,7 @@ export default function ReportsPage() {
       if (report.diagnosis) {
         doc.setFontSize(12);
         doc.setTextColor(52, 73, 94);
-        doc.text('Diagnosis:', 20, yPosition);
+        doc.text('Teshis:', 20, yPosition);
         yPosition += 7;
         
         doc.setFontSize(10);
@@ -218,7 +302,7 @@ export default function ReportsPage() {
       if (report.recommendations) {
         doc.setFontSize(12);
         doc.setTextColor(52, 73, 94);
-        doc.text('Recommendations:', 20, yPosition);
+        doc.text('Oneriler:', 20, yPosition);
         yPosition += 7;
         
         doc.setFontSize(10);
@@ -231,7 +315,7 @@ export default function ReportsPage() {
       if (report.notes) {
         doc.setFontSize(12);
         doc.setTextColor(52, 73, 94);
-        doc.text('Additional Notes:', 20, yPosition);
+        doc.text('Ek Notlar:', 20, yPosition);
         yPosition += 7;
         
         doc.setFontSize(10);
@@ -243,16 +327,16 @@ export default function ReportsPage() {
       // Footer
       doc.setFontSize(8);
       doc.setTextColor(149, 165, 166);
-      doc.text(`Generated on: ${new Date().toLocaleString()}`, 20, 280);
-      doc.text('AI-Doc Medical System', 20, 285);
+      doc.text(`Olusturulma: ${new Date().toLocaleString('tr-TR')}`, 20, 280);
+      doc.text('PatiNova Vet Klinik Sistemi', 20, 285);
       
       // Save the PDF
-      const fileName = `medical_report_${report._id}_${report.reportType || 'medical'}.pdf`;
+      const fileName = `tibbi_rapor_${report._id}_${report.reportType || 'rapor'}.pdf`;
       doc.save(fileName);
       
     } catch (error) {
       console.error('Error generating PDF:', error);
-      alert('Failed to generate PDF. Please try again.');
+      alert('PDF oluşturulamadı. Lütfen tekrar deneyin.');
     }
   };
 
@@ -265,13 +349,13 @@ export default function ReportsPage() {
   const handleShareReport = (report: any) => {
     setSelectedReport(report);
     console.log('Sharing report:', report);
-    alert(`Sharing report: ${report.reportType || 'Report'}`);
+    alert(`Rapor paylaşılıyor: ${getReportTypeLabel(report.reportType)}`);
   };
 
   const handleDeleteReport = (report: any) => {
-    if (confirm(`Are you sure you want to delete the report "${report.reportType || 'Report'}"?`)) {
+    if (confirm(`"${getReportTypeLabel(report.reportType)}" raporunu silmek istediğinizden emin misiniz?`)) {
       console.log('Deleting report:', report);
-      alert(`Report "${report.reportType || 'Report'}" deleted successfully`);
+      alert(`"${getReportTypeLabel(report.reportType)}" raporu başarıyla silindi`);
     }
   };
 
@@ -333,7 +417,7 @@ export default function ReportsPage() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div className="flex items-center space-x-4">
                                     <span className="text-sm text-gray-700 bg-gray-100 px-2 py-1 rounded-full">
-              {filteredReports.length} {t('ai.reports.title').toLowerCase()}
+              {filteredReports.length} tıbbi rapor
             </span>
           </div>
           <Link
@@ -369,10 +453,9 @@ export default function ReportsPage() {
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="all">{t('ai.reports.allTypes')}</option>
-                  <option value="laboratory">Laboratory</option>
-                  <option value="radiology">Radiology</option>
-                  <option value="cardiology">Cardiology</option>
-                  <option value="pathology">Pathology</option>
+                  {reportTypeOptions.map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
                 </select>
               </div>
               <div className="flex items-center space-x-2">
@@ -383,9 +466,9 @@ export default function ReportsPage() {
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="all">{t('ai.reports.allStatus')}</option>
-                  <option value="completed">Completed</option>
-                  <option value="pending">Pending</option>
-                  <option value="in progress">In Progress</option>
+                  {reportStatusOptions.map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -433,30 +516,30 @@ export default function ReportsPage() {
                           <FileText className="h-5 w-5 text-blue-600" />
                         </div>
                         <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">{report.reportType || 'Report'}</div>
-                          <div className="text-sm text-gray-700">ID: {report._id || 'N/A'}</div>
+                          <div className="text-sm font-medium text-gray-900">{getReportTypeLabel(report.reportType)}</div>
+                          <div className="text-sm text-gray-700">Rapor No: {report._id || 'Yok'}</div>
                         </div>
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${getTypeColor(report.reportType)}`}>
-                        {report.reportType || 'Unknown'}
+                        {getReportTypeLabel(report.reportType)}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(report.status)}`}>
-                        {report.status}
+                        {getReportStatusLabel(report.status)}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{report.petName || 'Unknown'}</div>
-                      <div className="text-sm text-gray-700">{report.vetName || 'Unknown'}</div>
+                      <div className="text-sm text-gray-900">{report.petName || 'Bilinmiyor'}</div>
+                      <div className="text-sm text-gray-700">{report.vetName || 'Bilinmiyor'}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-900">{report.reportDate ? new Date(report.reportDate).toLocaleDateString() : 'N/A'}</div>
+                      <div className="text-sm text-gray-900">{formatDate(report.reportDate)}</div>
                       <div className="mt-1">
                         <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${getPriorityColor(report.priority)}`}>
-                          {report.priority || 'Normal'}
+                          {getPriorityLabel(report.priority)}
                         </span>
                       </div>
                     </td>

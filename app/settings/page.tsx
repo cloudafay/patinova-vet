@@ -507,16 +507,17 @@ export default function SettingsPage() {
                         <select
                           id="language"
                           name="language"
-                          value={formData.language || currentLanguage || 'en'}
+                          value={formData.language || currentLanguage || 'tr'}
                           onChange={handleInputChange}
                           className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         >
-                          <option value="en">English</option>
-                          <option value="es">Español</option>
-                          <option value="fr">Français</option>
+                          <option value="tr">Türkçe</option>
+                          <option value="en">İngilizce</option>
+                          <option value="es">İspanyolca</option>
+                          <option value="fr">Fransızca</option>
                         </select>
                         <p className="text-xs text-gray-500 mt-1">
-                          Language changes apply immediately
+                          Dil değişiklikleri hemen uygulanır
                         </p>
                       </div>
                     </div>

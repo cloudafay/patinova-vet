@@ -9,7 +9,7 @@ export async function GET() {
     const session = await getServerSession(authOptions);
     
     if (!session?.user?.email) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Yetkisiz erişim' }, { status: 401 });
     }
 
     await dbConnect();
@@ -17,7 +17,7 @@ export async function GET() {
     return NextResponse.json(reports);
   } catch (error) {
     console.error('Error fetching reports:', error);
-    return NextResponse.json({ error: 'Failed to fetch reports' }, { status: 500 });
+    return NextResponse.json({ error: 'Raporlar alınamadı' }, { status: 500 });
   }
 }
 
@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     if (!session) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Yetkisiz erişim' }, { status: 401 });
     }
 
     await dbConnect();
@@ -36,13 +36,13 @@ export async function POST(request: NextRequest) {
       petId: body.petId,
       petName: body.petName || '',
       vetId: body.vetId || session.user?.id || 'default-vet-id',
-      vetName: body.vetName || session.user?.name || 'Dr. Demo User',
+      vetName: body.vetName || session.user?.name || 'Demo Veteriner',
       reportType: body.reportType,
       reportDate: body.reportDate ? new Date(body.reportDate) : new Date(),
       status: body.status === 'in progress' ? 'in-progress' : (body.status || 'pending'),
       findings: body.findings || '',
-      diagnosis: body.diagnosis || 'Pending diagnosis',
-      recommendations: body.recommendations || 'Pending recommendations',
+      diagnosis: body.diagnosis || 'Teşhis bekleniyor',
+      recommendations: body.recommendations || 'Öneriler bekleniyor',
       priority: body.priority === 'normal' ? 'medium' : (body.priority || 'medium'),
       notes: body.notes || '',
     };
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
     // Validate required fields
     if (!reportData.petId || !reportData.reportType || !reportData.findings) {
       return NextResponse.json(
-        { error: 'Missing required fields: petId, reportType, and findings are required' },
+        { error: 'Zorunlu alanlar eksik: hayvan, rapor türü ve bulgular gereklidir' },
         { status: 400 }
       );
     }
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
       const validationErrors = Object.values(error.errors || {}).map((err: any) => err.message);
       return NextResponse.json(
         { 
-          error: 'Validation failed', 
+          error: 'Doğrulama başarısız',
           details: validationErrors,
           message: validationErrors.join(', ')
         },
@@ -77,8 +77,8 @@ export async function POST(request: NextRequest) {
     
     return NextResponse.json(
       { 
-        error: 'Failed to create report',
-        message: error.message || 'Unknown error occurred'
+        error: 'Rapor oluşturulamadı',
+        message: error.message || 'Bilinmeyen hata oluştu'
       },
       { status: 500 }
     );

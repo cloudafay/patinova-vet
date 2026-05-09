@@ -52,14 +52,14 @@ export default function ReportEditPage() {
             priority: data.priority || '',
             notes: data.notes || '',
             vetName: data.vetName || '',
-            department: data.department || 'General Medicine'
+            department: data.department || 'Genel Tıp'
           });
         } else {
-          setError('Report not found');
+          setError('Rapor bulunamadı');
         }
       } catch (error) {
         console.error('Error fetching report:', error);
-        setError('Failed to fetch report data');
+        setError('Rapor verileri alınamadı');
       } finally {
         setLoading(false);
       }
@@ -96,16 +96,16 @@ export default function ReportEditPage() {
       });
 
       if (response.ok) {
-        setSuccess('Report updated successfully!');
+        setSuccess('Rapor başarıyla güncellendi!');
         setTimeout(() => {
           router.push(`/reports/${params.id}`);
         }, 1500);
       } else {
         const errorData = await response.json();
-        setError(errorData.message || 'Failed to update report');
+        setError(errorData.message || 'Rapor güncellenemedi');
       }
     } catch (err) {
-      setError('An error occurred. Please try again.');
+      setError('Bir hata oluştu. Lütfen tekrar deneyin.');
       console.error('Error updating report:', err);
     } finally {
       setSaving(false);
@@ -113,39 +113,39 @@ export default function ReportEditPage() {
   };
 
   const reportTypes = [
-    { label: 'Laboratory', value: 'lab' },
-    { label: 'Radiology', value: 'imaging' },
-    { label: 'Cardiology', value: 'diagnostic' },
-    { label: 'Pathology', value: 'diagnostic' },
-    { label: 'Neurology', value: 'diagnostic' },
-    { label: 'Orthopedics', value: 'diagnostic' },
-    { label: 'General Medicine', value: 'diagnostic' },
-    { label: 'Surgery', value: 'treatment' },
-    { label: 'Emergency', value: 'treatment' },
-    { label: 'Follow-up', value: 'follow-up' }
+    { label: 'Laboratuvar', value: 'lab' },
+    { label: 'Radyoloji', value: 'imaging' },
+    { label: 'Kardiyoloji', value: 'diagnostic' },
+    { label: 'Patoloji', value: 'diagnostic' },
+    { label: 'Nöroloji', value: 'diagnostic' },
+    { label: 'Ortopedi', value: 'diagnostic' },
+    { label: 'Genel Tıp', value: 'diagnostic' },
+    { label: 'Ameliyat', value: 'treatment' },
+    { label: 'Acil', value: 'treatment' },
+    { label: 'Kontrol', value: 'follow-up' }
   ];
 
   const departments = [
-    'General Medicine',
-    'Cardiology',
-    'Radiology',
-    'Laboratory',
-    'Pathology',
-    'Neurology',
-    'Orthopedics',
-    'Surgery',
-    'Emergency',
-    'Pediatrics',
-    'Gynecology',
-    'Other'
+    'Genel Tıp',
+    'Kardiyoloji',
+    'Radyoloji',
+    'Laboratuvar',
+    'Patoloji',
+    'Nöroloji',
+    'Ortopedi',
+    'Ameliyat',
+    'Acil',
+    'Pediatri',
+    'Jinekoloji',
+    'Diğer'
   ];
 
   if (loading) {
     return (
       <ProtectedRoute>
         <SidebarLayout
-          title="Edit Report"
-          description="Edit medical report information"
+          title="Raporu Düzenle"
+          description="Tıbbi rapor bilgilerini düzenleyin"
         >
           <div className="flex items-center justify-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
@@ -159,14 +159,14 @@ export default function ReportEditPage() {
     return (
       <ProtectedRoute>
         <SidebarLayout
-          title="Report Not Found"
-          description="The requested report could not be found"
+          title="Rapor Bulunamadı"
+          description="İstenen rapor bulunamadı"
         >
           <div className="text-center py-12">
             <AlertCircle className="mx-auto h-12 w-12 text-red-400" />
-            <h3 className="mt-2 text-sm font-medium text-gray-900">Report not found</h3>
+            <h3 className="mt-2 text-sm font-medium text-gray-900">Rapor bulunamadı</h3>
             <p className="mt-1 text-sm text-gray-700">
-              {error || 'The report you are looking for does not exist or has been removed.'}
+              {error || 'Aradığınız rapor mevcut değil veya kaldırılmış.'}
             </p>
             <div className="mt-6">
               <Link
@@ -174,7 +174,7 @@ export default function ReportEditPage() {
                 className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
               >
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Back to Reports
+                Raporlara Dön
               </Link>
             </div>
           </div>
@@ -186,8 +186,8 @@ export default function ReportEditPage() {
   return (
     <ProtectedRoute>
       <SidebarLayout
-        title="Edit Report"
-        description="Edit medical report information"
+        title="Raporu Düzenle"
+        description="Tıbbi rapor bilgilerini düzenleyin"
       >
         <div className="max-w-4xl mx-auto">
           {/* Header */}
@@ -197,9 +197,9 @@ export default function ReportEditPage() {
               className="inline-flex items-center text-sm text-blue-600 hover:text-blue-800 mb-4"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Report Details
+              Rapor Detaylarına Dön
             </Link>
-            <h1 className="text-2xl font-bold text-gray-900">Edit Report</h1>
+            <h1 className="text-2xl font-bold text-gray-900">Raporu Düzenle</h1>
           </div>
 
           {/* Error/Success Messages */}
@@ -225,11 +225,11 @@ export default function ReportEditPage() {
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* Report Information */}
             <div className="bg-white rounded-lg shadow p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Report Information</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Rapor Bilgileri</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="reportType" className="block text-sm font-medium text-gray-700 mb-2">
-                    Report Type *
+                    Rapor Türü *
                   </label>
                   <select
                     id="reportType"
@@ -239,7 +239,7 @@ export default function ReportEditPage() {
                     required
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   >
-                    <option value="">Select report type</option>
+                    <option value="">Rapor türü seçin</option>
                     {reportTypes.map((type) => (
                       <option key={type.value} value={type.value}>
                         {type.label}
@@ -250,7 +250,7 @@ export default function ReportEditPage() {
 
                 <div>
                   <label htmlFor="status" className="block text-sm font-medium text-gray-700 mb-2">
-                    Status *
+                    Durum *
                   </label>
                   <select
                     id="status"
@@ -260,16 +260,17 @@ export default function ReportEditPage() {
                     required
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   >
-                    <option value="">Select status</option>
-                    <option value="pending">Pending</option>
-                    <option value="in progress">In Progress</option>
-                    <option value="completed">Completed</option>
+                    <option value="">Durum seçin</option>
+                    <option value="pending">Beklemede</option>
+                    <option value="in-progress">Devam ediyor</option>
+                    <option value="completed">Tamamlandı</option>
+                    <option value="reviewed">İncelendi</option>
                   </select>
                 </div>
 
                 <div>
                   <label htmlFor="priority" className="block text-sm font-medium text-gray-700 mb-2">
-                    Priority
+                    Öncelik
                   </label>
                   <select
                     id="priority"
@@ -278,16 +279,17 @@ export default function ReportEditPage() {
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   >
-                    <option value="">Select priority</option>
-                    <option value="normal">Normal</option>
-                    <option value="high">High</option>
-                    <option value="urgent">Urgent</option>
+                    <option value="">Öncelik seçin</option>
+                    <option value="low">Düşük</option>
+                    <option value="medium">Orta</option>
+                    <option value="high">Yüksek</option>
+                    <option value="urgent">Acil</option>
                   </select>
                 </div>
 
                 <div>
                   <label htmlFor="department" className="block text-sm font-medium text-gray-700 mb-2">
-                    Department
+                    Departman
                   </label>
                   <select
                     id="department"
@@ -296,7 +298,7 @@ export default function ReportEditPage() {
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   >
-                    <option value="">Select department</option>
+                    <option value="">Departman seçin</option>
                     {departments.map((dept) => (
                       <option key={dept} value={dept}>
                         {dept}
@@ -309,11 +311,11 @@ export default function ReportEditPage() {
 
             {/* Medical Information */}
             <div className="bg-white rounded-lg shadow p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Medical Information</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Tıbbi Bilgiler</h3>
               <div className="space-y-6">
                 <div>
                   <label htmlFor="findings" className="block text-sm font-medium text-gray-700 mb-2">
-                    Findings *
+                    Bulgular *
                   </label>
                   <textarea
                     id="findings"
@@ -323,13 +325,13 @@ export default function ReportEditPage() {
                     required
                     rows={4}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Enter the findings of the examination or test..."
+                    placeholder="Muayene veya test bulgularını girin..."
                   />
                 </div>
 
                 <div>
                   <label htmlFor="diagnosis" className="block text-sm font-medium text-gray-700 mb-2">
-                    Diagnosis
+                    Teşhis
                   </label>
                   <textarea
                     id="diagnosis"
@@ -338,13 +340,13 @@ export default function ReportEditPage() {
                     onChange={handleInputChange}
                     rows={3}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Enter the diagnosis..."
+                    placeholder="Teşhisi girin..."
                   />
                 </div>
 
                 <div>
                   <label htmlFor="recommendations" className="block text-sm font-medium text-gray-700 mb-2">
-                    Recommendations
+                    Öneriler
                   </label>
                   <textarea
                     id="recommendations"
@@ -353,13 +355,13 @@ export default function ReportEditPage() {
                     onChange={handleInputChange}
                     rows={3}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Enter treatment recommendations..."
+                    placeholder="Tedavi önerilerini girin..."
                   />
                 </div>
 
                 <div>
                   <label htmlFor="notes" className="block text-sm font-medium text-gray-700 mb-2">
-                    Additional Notes
+                    Ek Notlar
                   </label>
                   <textarea
                     id="notes"
@@ -368,7 +370,7 @@ export default function ReportEditPage() {
                     onChange={handleInputChange}
                     rows={3}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Any additional notes or comments..."
+                    placeholder="Ek not veya yorumları girin..."
                   />
                 </div>
               </div>
@@ -380,7 +382,7 @@ export default function ReportEditPage() {
                 href={`/reports/${params.id}`}
                 className="px-6 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50"
               >
-                Cancel
+                İptal
               </Link>
               <button
                 type="submit"
@@ -390,12 +392,12 @@ export default function ReportEditPage() {
                 {saving ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                    Saving...
+                    Kaydediliyor...
                   </>
                 ) : (
                   <>
                     <Save className="h-4 w-4 mr-2" />
-                    Save Changes
+                    Değişiklikleri Kaydet
                   </>
                 )}
               </button>

@@ -57,6 +57,10 @@ function translateTree(root: ParentNode) {
   root.querySelectorAll?.('[placeholder], [title], [aria-label], img[alt]').forEach(translateElementAttributes);
 }
 
+function translateDialogMessage(message?: unknown) {
+  return typeof message === 'string' ? translateTurkishUiText(message) : message;
+}
+
 export default function TurkishLocalizationGuard() {
   const { currentLanguage } = useLanguage();
 
@@ -64,6 +68,16 @@ export default function TurkishLocalizationGuard() {
     if (currentLanguage !== 'tr') {
       return;
     }
+
+    const originalAlert = window.alert.bind(window);
+    const originalConfirm = window.confirm.bind(window);
+
+    window.alert = (message?: unknown) => {
+      originalAlert(translateDialogMessage(message));
+    };
+    window.confirm = (message?: string) => {
+      return originalConfirm(translateDialogMessage(message) as string | undefined);
+    };
 
     let frame = 0;
     const scheduleTranslate = () => {
@@ -96,6 +110,8 @@ export default function TurkishLocalizationGuard() {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      window.alert = originalAlert;
+      window.confirm = originalConfirm;
     };
   }, [currentLanguage]);
 

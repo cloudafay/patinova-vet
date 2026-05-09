@@ -12,7 +12,7 @@ export async function GET(
     const session = await getServerSession(authOptions);
     
     if (!session?.user?.email) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Yetkisiz erişim' }, { status: 401 });
     }
 
     await dbConnect();
@@ -22,7 +22,7 @@ export async function GET(
     
     if (!report) {
       return NextResponse.json(
-        { message: 'Report not found' },
+        { message: 'Rapor bulunamadı' },
         { status: 404 }
       );
     }
@@ -30,7 +30,7 @@ export async function GET(
   } catch (error) {
     console.error('Error fetching report:', error);
     return NextResponse.json(
-      { message: 'Internal server error', error: error instanceof Error ? error.message : 'Unknown error' },
+      { message: 'Sunucu hatası', error: error instanceof Error ? error.message : 'Bilinmeyen hata' },
       { status: 500 }
     );
   }
@@ -44,7 +44,7 @@ export async function PUT(
     const session = await getServerSession(authOptions);
     
     if (!session?.user?.email) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Yetkisiz erişim' }, { status: 401 });
     }
 
     await dbConnect();
@@ -59,7 +59,7 @@ export async function PUT(
     
     if (!updatedReport) {
       return NextResponse.json(
-        { message: 'Report not found' },
+        { message: 'Rapor bulunamadı' },
         { status: 404 }
       );
     }
@@ -68,7 +68,7 @@ export async function PUT(
   } catch (error) {
     console.error('Error updating report:', error);
     return NextResponse.json(
-      { message: 'Internal server error' },
+      { message: 'Sunucu hatası' },
       { status: 500 }
     );
   }
@@ -82,7 +82,7 @@ export async function DELETE(
     const session = await getServerSession(authOptions);
     
     if (!session?.user?.email) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Yetkisiz erişim' }, { status: 401 });
     }
 
     await dbConnect();
@@ -92,16 +92,16 @@ export async function DELETE(
     
     if (!deletedReport) {
       return NextResponse.json(
-        { message: 'Report not found' },
+        { message: 'Rapor bulunamadı' },
         { status: 404 }
       );
     }
     
-    return NextResponse.json({ message: 'Report deleted successfully' });
+    return NextResponse.json({ message: 'Rapor başarıyla silindi' });
   } catch (error) {
     console.error('Error deleting report:', error);
     return NextResponse.json(
-      { message: 'Internal server error' },
+      { message: 'Sunucu hatası' },
       { status: 500 }
     );
   }
