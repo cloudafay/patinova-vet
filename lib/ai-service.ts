@@ -345,7 +345,7 @@ Klinik açıdan anlamlı etkileşimlere odaklan ve kanıta dayalı öneriler ver
   // Helper functions to check vision capabilities
   private isVisionCapableModel(model: AIModel): boolean {
     const visionModels = {
-      'OpenAI': ['gpt-5', 'gpt-4.1', 'gpt-4o', 'gpt-4-turbo', 'gpt-4-vision-preview'],
+      'OpenAI': ['gpt-5.5', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5', 'gpt-4.1', 'gpt-4o', 'gpt-4-turbo', 'gpt-4-vision-preview'],
       'Anthropic': ['claude-3.5-sonnet', 'claude-3.5-haiku', 'claude-3.5-opus', 'claude-3-opus', 'claude-3-sonnet', 'claude-3-haiku'],
       'Google': ['gemini-1.5-pro', 'gemini-1.5-flash', 'gemini-pro-vision', 'gemini-ultra']
     };
@@ -354,7 +354,7 @@ Klinik açıdan anlamlı etkileşimlere odaklan ve kanıta dayalı öneriler ver
   }
 
   private isOpenAIVisionModel(modelName: string): boolean {
-    return ['gpt-5', 'gpt-4.1', 'gpt-4o', 'gpt-4-turbo', 'gpt-4-vision-preview'].includes(modelName);
+    return ['gpt-5.5', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5', 'gpt-4.1', 'gpt-4o', 'gpt-4-turbo', 'gpt-4-vision-preview'].includes(modelName);
   }
 
   private isAnthropicVisionModel(modelName: string): boolean {

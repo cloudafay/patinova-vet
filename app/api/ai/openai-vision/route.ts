@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import {
+  createOpenAIChatCompletionBody,
+  DEFAULT_OPENAI_MODEL,
+  isOpenAIVisionCapableModel,
+  resolveOpenAIApiKey,
+} from '../../../../lib/openai-runtime';
 
 export async function POST(request: NextRequest) {
   try {
     const { messages, model, maxTokens, temperature, apiKey } = await request.json();
+    const resolvedApiKey = resolveOpenAIApiKey(apiKey);
     
     console.log('OpenAI Vision API - Received request:');
     console.log('Model:', model);
@@ -10,7 +17,7 @@ export async function POST(request: NextRequest) {
     console.log('First message content types:', messages?.[0]?.content?.map((c: any) => c.type));
     console.log('Has image data:', messages?.[0]?.content?.some((c: any) => c.type === 'image_url'));
 
-    if (!apiKey || apiKey === 'sk-...') {
+    if (!resolvedApiKey) {
       return NextResponse.json(
         { error: 'Please configure your OpenAI API key in AI Settings' },
         { status: 400 }
@@ -24,11 +31,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate that the model supports vision
-    const visionModels = ['gpt-5', 'gpt-4.1', 'gpt-4o', 'gpt-4-turbo', 'gpt-4-vision-preview'];
-    if (!visionModels.includes(model)) {
+    const selectedModel = model || DEFAULT_OPENAI_MODEL;
+
+    if (!isOpenAIVisionCapableModel(selectedModel)) {
       return NextResponse.json(
-        { error: `Model ${model} does not support vision. Supported models: ${visionModels.join(', ')}` },
+        { error: `Model ${selectedModel} does not support vision.` },
         { status: 400 }
       );
     }
@@ -36,24 +43,23 @@ export async function POST(request: NextRequest) {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${apiKey}`,
+        'Authorization': `Bearer ${resolvedApiKey}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        model: model || 'gpt-4o',
-        messages: [
-          {
-            role: 'system',
-            content: 'Tıbbi görüntü analizi konusunda uzman bir veteriner tıbbi AI asistanısın. Tüm yanıtlarını kesinlikle Türkçe ver. Tıbbi görüntüler için doğru, kanıta dayalı analiz sağla ve tıbbi kararlar için her zaman yetkili veteriner/sağlık profesyonellerine danışılmasını öner.'
-          },
-          ...messages
-        ],
-        max_tokens: maxTokens || 1000,
-        temperature: temperature || 0.1,
-        top_p: 1,
-        frequency_penalty: 0,
-        presence_penalty: 0,
-      }),
+      body: JSON.stringify(
+        createOpenAIChatCompletionBody({
+          model: selectedModel,
+          messages: [
+            {
+              role: 'system',
+              content: 'Tıbbi görüntü analizi konusunda uzman bir veteriner tıbbi AI asistanısın. Tüm yanıtlarını kesinlikle Türkçe ver. Tıbbi görüntüler için doğru, kanıta dayalı analiz sağla ve tıbbi kararlar için her zaman yetkili veteriner/sağlık profesyonellerine danışılmasını öner.'
+            },
+            ...messages
+          ],
+          maxTokens: maxTokens || 1000,
+          temperature: temperature || 0.1,
+        })
+      ),
     });
 
     if (!response.ok) {

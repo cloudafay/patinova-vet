@@ -35,7 +35,7 @@ export const AI_PROVIDERS: AIProvider[] = [
   {
     name: 'OpenAI',
     models: [
-      'gpt-5', 'gpt-4.1', 'gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-4',
+      'gpt-5.5', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5', 'gpt-4.1', 'gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-4',
       'gpt-3.5-turbo', 'gpt-3.5-turbo-instruct'
     ],
     pricing: 'Per token',
@@ -148,21 +148,21 @@ export const AI_PROVIDERS: AIProvider[] = [
 export const DEFAULT_AI_MODELS: AIModel[] = [
   {
     id: '1',
-    name: 'GPT-4o Medical',
+    name: 'GPT-5.5 Veteriner AI',
     provider: 'OpenAI',
-    type: 'llm',
+    type: 'multimodal',
     status: 'active',
-    apiKey: 'sk-...',
+    apiKey: 'env:OPENAI_API_KEY',
     endpoint: 'https://api.openai.com/v1/chat/completions',
-    model: 'gpt-4o',
+    model: 'gpt-5.5',
     maxTokens: 128000,
     temperature: 0.3,
-    accuracy: 96,
-    speed: 90,
-    cost: 0.005,
-    features: ['Medical diagnosis', 'Treatment recommendations', 'Drug interactions', 'Advanced reasoning'],
+    accuracy: 98,
+    speed: 88,
+    cost: 0.03,
+    features: ['Türkçe veteriner analizleri', 'Tedavi önerileri', 'İlaç etkileşimleri', 'Görüntü girdisi', 'Gelişmiş akıl yürütme'],
     lastTest: new Date().toLocaleString(),
-    testResults: { accuracy: 96, responseTime: 1.8, reliability: 98 }
+    testResults: { accuracy: 98, responseTime: 2.2, reliability: 98 }
   },
   {
     id: '2',
@@ -665,7 +665,7 @@ export class AIConfigManager {
   getRecommendedModel(provider: string): string {
     const models = this.getLatestModels(provider);
     if (provider === 'OpenAI') {
-      return models.find(m => m.startsWith('gpt-4o')) || models[0] || 'gpt-4';
+      return models.find(m => m === 'gpt-5.5') || models[0] || 'gpt-5.5';
     } else if (provider === 'Anthropic') {
       return models.find(m => m.startsWith('claude-3.5')) || models[0] || 'claude-3-sonnet';
     } else if (provider === 'Google') {

@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
+import {
+  createOpenAIChatCompletionBody,
+  DEFAULT_OPENAI_MODEL,
+  resolveOpenAIApiKey,
+} from '../../../../lib/openai-runtime';
 
 export async function POST(request: NextRequest) {
   try {
     const { prompt, model, maxTokens, temperature, apiKey } = await request.json();
+    const resolvedApiKey = resolveOpenAIApiKey(apiKey);
 
-    if (!apiKey || apiKey === 'sk-...') {
+    if (!resolvedApiKey) {
       return NextResponse.json(
         { error: 'Please configure your OpenAI API key in AI Settings' },
         { status: 400 }
@@ -21,27 +27,26 @@ export async function POST(request: NextRequest) {
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${apiKey}`,
+        'Authorization': `Bearer ${resolvedApiKey}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        model: model || 'gpt-4',
-        messages: [
-          {
-            role: 'system',
-            content: 'Bir veteriner tıbbi AI asistanısın. Tüm yanıtlarını kesinlikle Türkçe ver. Doğru, kanıta dayalı tıbbi bilgi sağla ve tıbbi kararlar için her zaman yetkili veteriner/sağlık profesyonellerine danışılmasını öner.'
-          },
-          {
-            role: 'user',
-            content: prompt
-          }
-        ],
-        max_tokens: maxTokens || 1000,
-        temperature: temperature || 0.3,
-        top_p: 1,
-        frequency_penalty: 0,
-        presence_penalty: 0,
-      }),
+      body: JSON.stringify(
+        createOpenAIChatCompletionBody({
+          model: model || DEFAULT_OPENAI_MODEL,
+          messages: [
+            {
+              role: 'system',
+              content: 'Bir veteriner tıbbi AI asistanısın. Tüm yanıtlarını kesinlikle Türkçe ver. Doğru, kanıta dayalı tıbbi bilgi sağla ve tıbbi kararlar için her zaman yetkili veteriner/sağlık profesyonellerine danışılmasını öner.'
+            },
+            {
+              role: 'user',
+              content: prompt
+            }
+          ],
+          maxTokens: maxTokens || 1000,
+          temperature: temperature || 0.3,
+        })
+      ),
     });
 
     if (!response.ok) {

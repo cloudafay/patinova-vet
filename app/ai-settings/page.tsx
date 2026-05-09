@@ -16,18 +16,19 @@ import {
 } from 'lucide-react';
 import { AIModel, aiConfigManager } from '../../lib/ai-config';
 import { aiService } from '../../lib/ai-service';
+import { OPENAI_ENV_API_KEY_REF } from '../../lib/openai-runtime';
 
-// Simplified AI models list - Only GPT 4.1
+// Simplified AI models list - primary OpenAI model for the clinic AI workflows
 const AI_MODELS = [
   {
-    id: 'gpt-4.1',
-    name: 'GPT-4.1',
+    id: 'gpt-5.5',
+    name: 'GPT-5.5 Veteriner AI',
     provider: 'OpenAI',
-    description: 'Enhanced GPT-4.1 model with improved medical analysis',
-    type: 'llm',
+    description: 'Türkçe veteriner analizleri, risk değerlendirme, tedavi önerisi ve görüntü girdileri için ana GPT modeli.',
+    type: 'multimodal',
     maxTokens: 128000,
-    cost: 0.0055,
-    features: ['Medical diagnosis', 'Treatment recommendations', 'Drug interactions', 'Enhanced reasoning'],
+    cost: 0.03,
+    features: ['Türkçe veteriner analizleri', 'Tedavi önerileri', 'İlaç etkileşimleri', 'Görüntü girdisi', 'Gelişmiş akıl yürütme'],
     recommended: true
   }
 ];
@@ -99,7 +100,7 @@ export default function AISettingsPage() {
     } else {
       // Set default values for new model
       setConfig({
-        apiKey: '',
+        apiKey: modelInfo.provider === 'OpenAI' ? OPENAI_ENV_API_KEY_REF : '',
         temperature: 0.3,
         maxTokens: modelInfo.maxTokens || 4000
       });

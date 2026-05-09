@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "next lint",
     "seed": "tsx scripts/seed-db.ts",
+    "ai:configure-openai": "tsx scripts/configure-openai-model.ts",
     "test:ai-results": "tsx scripts/test-ai-results.ts"
   },
   "dependencies": {
