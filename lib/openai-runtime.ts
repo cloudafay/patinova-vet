@@ -40,6 +40,7 @@ export function createOpenAIChatCompletionBody({
 
   if (usesCompletionTokenLimit(selectedModel)) {
     body.max_completion_tokens = outputLimit;
+    body.reasoning_effort = outputLimit < 256 ? 'none' : 'medium';
     return body;
   }
 
