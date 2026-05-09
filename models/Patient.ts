@@ -106,33 +106,27 @@ const patientSchema = new mongoose.Schema<IPatient>(
 );
 
 // Pre-save middleware to generate patient ID
-patientSchema.pre('save', async function(next) {
-  // Always generate patientId if it doesn't exist (for new documents)
+patientSchema.pre('save', async function() {
   if (!this.patientId) {
     try {
-      // Find the highest existing patient ID
       const PatientModel = this.constructor as any;
       const lastPatient = await PatientModel.findOne({}, { patientId: 1 }, { sort: { patientId: -1 } });
-      
+
       let nextId = 1;
       if (lastPatient && lastPatient.patientId) {
-        // Extract number from existing patient ID (e.g., "PAT-0001" -> 1)
         const match = lastPatient.patientId.match(/PAT-(\d+)/);
         if (match) {
           nextId = parseInt(match[1]) + 1;
         }
       }
-      
-      // Generate new patient ID with zero-padding
+
       this.patientId = `PAT-${nextId.toString().padStart(4, '0')}`;
       console.log('Generated patientId:', this.patientId);
     } catch (error) {
       console.error('Error generating patient ID:', error);
-      // Fallback to timestamp-based ID
       this.patientId = `PAT-${Date.now().toString().slice(-6)}`;
     }
   }
-  next();
 });
 
 // Prevent multiple model initialization in development

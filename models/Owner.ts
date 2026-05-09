@@ -120,12 +120,12 @@ ownerSchema.virtual('fullAddress').get(function() {
 });
 
 // Pre-save middleware to generate owner ID
-ownerSchema.pre('save', async function(next) {
+ownerSchema.pre('save', async function() {
   if (!this.ownerId) {
     try {
       const OwnerModel = this.constructor as any;
       const lastOwner = await OwnerModel.findOne({}, { ownerId: 1 }, { sort: { ownerId: -1 } });
-      
+
       let nextId = 1;
       if (lastOwner && lastOwner.ownerId) {
         const match = lastOwner.ownerId.match(/OWN-(\d+)/);
@@ -133,14 +133,13 @@ ownerSchema.pre('save', async function(next) {
           nextId = parseInt(match[1]) + 1;
         }
       }
-      
+
       this.ownerId = `OWN-${nextId.toString().padStart(4, '0')}`;
     } catch (error) {
       console.error('Error generating owner ID:', error);
       this.ownerId = `OWN-${Date.now().toString().slice(-6)}`;
     }
   }
-  next();
 });
 
 // Ensure virtual fields are included in JSON

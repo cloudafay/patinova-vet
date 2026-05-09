@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { authOptions } from '../auth/[...nextauth]/route';
+import { authOptions } from '@/lib/auth-options';
 import Patient from '../../../models/Patient';
 import Appointment from '../../../models/Appointment';
 import Report from '../../../models/Report';
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
     ]);
 
     // Build recent activities
-    const recentActivities = [];
+    const recentActivities: any[] = [];
 
     // Add recent appointments
     recentAppointments.forEach(appointment => {

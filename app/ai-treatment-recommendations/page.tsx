@@ -154,7 +154,10 @@ export default function AITreatmentRecommendationsPage() {
       setSelectedPet(null);
       setSelectedPetId('');
       setPetInfo({
+        species: '',
+        breed: '',
         age: 30,
+        weight: '',
         gender: '',
         medicalHistory: '',
         currentMedications: '',
@@ -179,7 +182,10 @@ export default function AITreatmentRecommendationsPage() {
         const actualAge = monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate()) ? age - 1 : age;
         
         setPetInfo({
+          species: selectedPet.species || '',
+          breed: selectedPet.breed || '',
           age: actualAge,
+          weight: selectedPet.weight?.toString() || '',
           gender: selectedPet.gender || '',
           medicalHistory: selectedPet.medicalHistory?.join(', ') || '',
           currentMedications: selectedPet.currentMedications?.join(', ') || '',
@@ -190,7 +196,10 @@ export default function AITreatmentRecommendationsPage() {
       // Reset patient info when no patient is selected
       setSelectedPet(null);
       setPetInfo({
+        species: '',
+        breed: '',
         age: 30,
+        weight: '',
         gender: '',
         medicalHistory: '',
         currentMedications: '',
@@ -703,7 +712,7 @@ Create a clean, professional prescription using only the actual information prov
         
         // Restore patient input
         if (workflow.patientInput) {
-          setPatientSymptoms(workflow.patientInput.symptoms || []);
+          setPetSymptoms(workflow.patientInput.symptoms || []);
           setPetInfo(workflow.patientInput.petInfo || {
             age: 0,
             gender: '',
@@ -947,13 +956,13 @@ Create a clean, professional prescription using only the actual information prov
   // Function to add symptom
   const addSymptom = (symptom: string) => {
     if (symptom.trim() && !petSymptoms.includes(symptom.trim())) {
-      setPatientSymptoms([...petSymptoms, symptom.trim()]);
+      setPetSymptoms([...petSymptoms, symptom.trim()]);
     }
   };
 
   // Function to remove symptom
   const removeSymptom = (symptom: string) => {
-    setPatientSymptoms(petSymptoms.filter(s => s !== symptom));
+    setPetSymptoms(petSymptoms.filter(s => s !== symptom));
   };
 
   return (
@@ -1229,7 +1238,7 @@ Create a clean, professional prescription using only the actual information prov
                     <textarea
                       rows={4}
                       value={petSymptoms.join(', ')}
-                      onChange={(e) => setPatientSymptoms(e.target.value.split(',').map(s => s.trim()).filter(s => s))}
+                      onChange={(e) => setPetSymptoms(e.target.value.split(',').map(s => s.trim()).filter(s => s))}
                       placeholder={t('ai.treatmentRecommendations.symptomsPlaceholder')}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-normal text-gray-900"
                       disabled={!selectedPetId}
@@ -1242,7 +1251,7 @@ Create a clean, professional prescription using only the actual information prov
                     <input
                       type="text"
                       value={petDiagnosis}
-                      onChange={(e) => setPatientDiagnosis(e.target.value)}
+                      onChange={(e) => setPetDiagnosis(e.target.value)}
                       placeholder={t('ai.treatmentRecommendations.diagnosisPlaceholder')}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-normal text-gray-900"
                       disabled={!selectedPetId}

@@ -43,6 +43,7 @@ export default function AIRiskAssessmentPage() {
     age: '',
     weight: '',
     gender: '',
+    bmi: '',
     riskFactors: [] as string[]
   });
   const [loading, setLoading] = useState(true);
@@ -150,8 +151,12 @@ export default function AIRiskAssessmentPage() {
         
         setPetData({
           name: fullPatient.name,
+          species: fullPatient.species || '',
+          breed: fullPatient.breed || '',
           age: actualAge.toString(),
+          weight: fullPatient.weight?.toString() || '',
           gender: fullPatient.gender || '',
+          bmi: '',
           riskFactors: []
         });
       }
@@ -161,7 +166,10 @@ export default function AIRiskAssessmentPage() {
       setSelectedPetId('');
       setPetData({
         name: '',
+        species: '',
+        breed: '',
         age: '',
+        weight: '',
         gender: '',
         bmi: '',
         riskFactors: []
@@ -186,7 +194,10 @@ export default function AIRiskAssessmentPage() {
         
         setPetData({
           name: selectedPet.name,
+          species: selectedPet.species || '',
+          breed: selectedPet.breed || '',
           age: actualAge.toString(),
+          weight: selectedPet.weight?.toString() || '',
           gender: selectedPet.gender || '',
           bmi: '',
           riskFactors: []
@@ -197,7 +208,10 @@ export default function AIRiskAssessmentPage() {
       setSelectedPet(null);
       setPetData({
         name: '',
+        species: '',
+        breed: '',
         age: '',
+        weight: '',
         gender: '',
         bmi: '',
         riskFactors: []
@@ -502,7 +516,10 @@ Base your assessment on evidence-based medicine and current clinical guidelines.
                       setSelectedPet(null);
                       setPetData({
                         name: '',
+                        species: '',
+                        breed: '',
                         age: '',
+                        weight: '',
                         gender: '',
                         bmi: '',
                         riskFactors: []

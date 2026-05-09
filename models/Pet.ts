@@ -162,12 +162,12 @@ const petSchema = new mongoose.Schema<IPet>(
 );
 
 // Pre-save middleware to generate pet ID
-petSchema.pre('save', async function(next) {
+petSchema.pre('save', async function() {
   if (!this.petId) {
     try {
       const PetModel = this.constructor as any;
       const lastPet = await PetModel.findOne({}, { petId: 1 }, { sort: { petId: -1 } });
-      
+
       let nextId = 1;
       if (lastPet && lastPet.petId) {
         const match = lastPet.petId.match(/PET-(\d+)/);
@@ -175,7 +175,7 @@ petSchema.pre('save', async function(next) {
           nextId = parseInt(match[1]) + 1;
         }
       }
-      
+
       this.petId = `PET-${nextId.toString().padStart(4, '0')}`;
       console.log('Generated petId:', this.petId);
     } catch (error) {
@@ -183,7 +183,6 @@ petSchema.pre('save', async function(next) {
       this.petId = `PET-${Date.now().toString().slice(-6)}`;
     }
   }
-  next();
 });
 
 // Prevent multiple model initialization in development
