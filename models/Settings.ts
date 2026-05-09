@@ -57,7 +57,7 @@ const settingsSchema = new mongoose.Schema<ISettings>(
     systemTitle: {
       type: String,
       required: true,
-      default: '',
+      default: 'PatiNova Vet',
       trim: true,
     },
     systemDescription: {
