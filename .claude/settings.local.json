@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\mikai\\\\OneDrive\\\\Belgeler\\\\aivet-12march26\\\\ai-vet\" -Force | ForEach-Object { $_.Name })",
+      "PowerShell(npm *)",
+      "PowerShell(mongod *)",
+      "PowerShell(docker-compose *)",
+      "PowerShell(docker run *)",
+      "PowerShell(docker start aivet_mongodb *)",
+      "PowerShell(Get-Content *)",
+      "Bash(Get-ChildItem -Path . -Directory -Force)",
+      "Bash(Select-Object Name)",
+      "Bash(find app/[locale] -type f \\\\\\( -name \"*.ts\" -o -name \"*.tsx\" \\\\\\))",
+      "Bash(find app/[locale] -type f -name \"*.tsx\" -o -name \"*.ts\" -o -name \"*.json\")",
+      "Bash(tree -L 3 app/[locale]/)",
+      "Bash(find app/[locale]/ -type f)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(gh auth *)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "supabase"
+  ]
+}
