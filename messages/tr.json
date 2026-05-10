@@ -32,7 +32,7 @@
   },
   "login": {
     "title": "Giriş Yap",
-    "subtitle": "AI-Vet'e Hoş Geldiniz",
+    "subtitle": "PatiNova Vet'e Hoş Geldiniz",
     "description": "Veteriner klinik yönetim sistemine erişmek için hesabınıza giriş yapın",
     "email": "E-posta Adresi",
     "password": "Şifre",
@@ -673,7 +673,19 @@
       "recommendations": "Öneriler",
       "noImage": "Analiz için lütfen bir görüntü yükleyin",
       "processing": "Görüntü işleniyor...",
-      "error": "Görüntü analiz edilirken hata oluştu. Lütfen tekrar deneyin."
+      "error": "Görüntü analiz edilirken hata oluştu. Lütfen tekrar deneyin.",
+      "generatedBy": "Oluşturan:",
+      "patientId": "Hasta ID:",
+      "imageAnalysisResults": "Görüntü Analiz Sonuçları",
+      "overallAssessmentLabel": "Genel Değerlendirme:",
+      "confidenceLabel": "Güven Düzeyi:",
+      "severityLabel": "Şiddet Düzeyi:",
+      "reportFooter": "Bu rapor AI destekli analiz ile oluşturulmuştur. Bu rapor yalnızca bilgilendirme amaçlıdır ve profesyonel veteriner teşhisinin yerini almaz. Kesin teşhis ve tedavi için yetkili veteriner hekime danışınız.",
+      "noAnalysisResults": "Analiz Sonuçları Yok",
+      "completeAnalysisToView": "Sonuçları görüntülemek için görüntü analizini tamamlayın.",
+      "startImageAnalysis": "Görüntü Analizini Başlat",
+      "uploadImageFirst": "Analiz için önce bir görüntü yükleyin.",
+      "loadingTranslations": "Çeviriler yükleniyor..."
     },
     "appointmentOptimizer": {
       "title": "AI Randevu Optimizasyonu",

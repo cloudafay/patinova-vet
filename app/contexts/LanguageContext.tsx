@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext } from 'react';
 
 interface LanguageContextType {
   currentLanguage: string;
@@ -12,35 +12,16 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 const availableLanguages = [
-  { code: 'en', name: 'İngilizce', flag: '🇺🇸' },
-  { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
-  { code: 'es', name: 'İspanyolca', flag: '🇪🇸' },
-  { code: 'fr', name: 'Fransızca', flag: '🇫🇷' }
+  { code: 'tr', name: 'Türkçe', flag: '🇹🇷' }
 ];
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [currentLanguage, setCurrentLanguage] = useState('tr');
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-    const savedLanguage = localStorage.getItem('language');
-    if (savedLanguage && availableLanguages.some(lang => lang.code === savedLanguage)) {
-      setCurrentLanguage(savedLanguage);
-    } else {
-      setCurrentLanguage('tr');
-    }
-  }, []);
-
-  const setLanguage = (lang: string) => {
-    setCurrentLanguage(lang);
-    // Save language preference to localStorage
-    localStorage.setItem('language', lang);
-    // No URL changes - language switching is purely client-side
+  const setLanguage = (_lang: string) => {
+    // Tek dil desteği: Türkçe — dil değiştirme devre dışı
   };
 
   return (
-    <LanguageContext.Provider value={{ currentLanguage, setLanguage, availableLanguages, isClient }}>
+    <LanguageContext.Provider value={{ currentLanguage: 'tr', setLanguage, availableLanguages, isClient: true }}>
       {children}
     </LanguageContext.Provider>
   );

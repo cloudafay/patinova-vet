@@ -294,32 +294,32 @@ export class AIService {
   private buildMedicalPrompt(request: MedicalAnalysisRequest): string {
     return `Bir veteriner tıbbi AI asistanı olarak aşağıdaki hasta bilgilerini analiz et ve kapsamlı değerlendirmeyi kesinlikle Türkçe, yapılandırılmış biçimde ver:
 
-Patient Profile:
-- Age: ${request.patientAge}
-- Gender: ${request.patientGender}
-- Symptoms: ${request.symptoms.join(', ')}
-- Medical History: ${request.medicalHistory.join(', ')}
-- Vital Signs: ${JSON.stringify(request.vitalSigns)}
+Hasta Profili:
+- Yaş: ${request.patientAge}
+- Cinsiyet: ${request.patientGender}
+- Semptomlar: ${request.symptoms.join(', ')}
+- Tıbbi Geçmiş: ${request.medicalHistory.join(', ')}
+- Vital Bulgular: ${JSON.stringify(request.vitalSigns)}
 
 Analizi aşağıdaki yapılandırılmış formatta Türkçe olarak sun:
 
-**POSSIBLE CONDITIONS:**
-List 2-3 most likely conditions with:
-- Condition name
-- Probability percentage (60-95%)
-- Urgency level (low/medium/high/critical)
-- Brief description
+**OLASI DURUMLAR:**
+En olası 2-3 durumu listele:
+- Durum adı
+- Olasılık yüzdesi (%60-95)
+- Aciliyet seviyesi (düşük/orta/yüksek/kritik)
+- Kısa açıklama
 
-**RISK ASSESSMENT:**
-- Overall risk level (low/medium/high/critical)
-- Key risk factors identified
-- Specific recommendations
+**RİSK DEĞERLENDİRMESİ:**
+- Genel risk seviyesi (düşük/orta/yüksek/kritik)
+- Belirlenen temel risk faktörleri
+- Spesifik öneriler
 
-**TREATMENT PLAN:**
-- Immediate actions needed
-- Medication considerations (with medical consultation note)
-- Lifestyle modifications
-- Follow-up timeline
+**TEDAVİ PLANI:**
+- Acil yapılması gereken işlemler
+- İlaç değerlendirmeleri (tıbbi danışma notu ile)
+- Yaşam tarzı değişiklikleri
+- Takip zaman çizelgesi
 
 Analizini kanıta dayalı tıp ve güncel klinik kılavuzlara dayandır. Önerilerinde net, uygulanabilir ve Türkçe ol.`;
   }
@@ -327,17 +327,17 @@ Analizini kanıta dayalı tıp ve güncel klinik kılavuzlara dayandır. Öneril
   private buildDrugInteractionPrompt(request: DrugInteractionRequest): string {
     return `Bir veteriner tıbbi AI asistanı olarak aşağıdaki ilaçlar için olası ilaç etkileşimlerini analiz et. Yanıtı kesinlikle Türkçe ver:
 
-Medications: ${request.medications.join(', ')}
-Patient Age: ${request.patientAge}
-Medical Conditions: ${request.medicalConditions.join(', ')}
-Allergies: ${request.allergies.join(', ')}
+İlaçlar: ${request.medications.join(', ')}
+Hasta Yaşı: ${request.patientAge}
+Tıbbi Durumlar: ${request.medicalConditions.join(', ')}
+Alerjiler: ${request.allergies.join(', ')}
 
 Lütfen Türkçe olarak şunları sağla:
-1. Potential drug-drug interactions
-2. Drug-disease interactions
-3. Contraindications
-4. Recommended monitoring
-5. Alternative medication suggestions
+1. Olası ilaç-ilaç etkileşimleri
+2. İlaç-hastalık etkileşimleri
+3. Kontrendikasyonlar
+4. Önerilen izleme
+5. Alternatif ilaç önerileri
 
 Klinik açıdan anlamlı etkileşimlere odaklan ve kanıta dayalı öneriler ver.`;
   }
@@ -455,26 +455,26 @@ Klinik açıdan anlamlı etkileşimlere odaklan ve kanıta dayalı öneriler ver
   private buildImageAnalysisPrompt(request: ImageAnalysisRequest): string {
     return `Bir veteriner tıbbi AI asistanı olarak aşağıdaki tıbbi görüntüyü analiz et ve kapsamlı değerlendirmeyi kesinlikle Türkçe ver:
 
-Image Type: ${request.imageType}
-Analysis Type: ${request.analysisType}
+Görüntü Türü: ${request.imageType}
+Analiz Türü: ${request.analysisType}
 
 Analizi aşağıdaki yapılandırılmış formatta Türkçe olarak sun:
 
-**OVERALL ASSESSMENT:**
-- Assessment: [Normal/Abnormal/Uncertain]
-- Confidence: [0-100%]
-- Urgency: [Low/Medium/High/Critical]
+**GENEL DEĞERLENDİRME:**
+- Değerlendirme: [Normal/Anormal/Belirsiz]
+- Güven: [%0-100]
+- Aciliyet: [Düşük/Orta/Yüksek/Kritik]
 
-**FINDINGS:**
-- List any abnormalities, lesions, or notable features detected
-- Include location, size, and characteristics
-- Note any measurements or comparisons
+**BULGULAR:**
+- Tespit edilen anormallik, lezyon veya dikkat çekici özellikleri listele
+- Konum, boyut ve özellikleri belirt
+- Ölçüm veya karşılaştırmaları not et
 
-**RECOMMENDATIONS:**
-- Immediate actions needed (if any)
-- Follow-up recommendations
-- Additional imaging or tests suggested
-- Consultation recommendations
+**ÖNERİLER:**
+- Acil yapılması gereken işlemler (varsa)
+- Takip önerileri
+- Önerilen ek görüntüleme veya testler
+- Konsültasyon önerileri
 
 Analizini tıbbi görüntüleme en iyi uygulamaları ve güncel klinik kılavuzlara dayandır. Önerilerinde net, uygulanabilir ve Türkçe ol.`;
   }

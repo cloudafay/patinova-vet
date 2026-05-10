@@ -58,15 +58,22 @@ export async function POST(request: NextRequest) {
           ],
           maxTokens: maxTokens || 1000,
           temperature: temperature || 0.1,
+          isVision: true,
         })
       ),
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
-      console.error('OpenAI Vision API error:', errorData);
+      let errorMessage = response.statusText;
+      try {
+        const errorData = await response.json();
+        console.error('OpenAI Vision API error:', JSON.stringify(errorData, null, 2));
+        errorMessage = errorData.error?.message || errorMessage;
+      } catch (parseErr) {
+        console.error('OpenAI Vision API error (non-JSON):', await response.text().catch(() => 'Could not read response'));
+      }
       return NextResponse.json(
-        { error: `OpenAI Vision API error: ${errorData.error?.message || response.statusText}` },
+        { error: `OpenAI Vision API error: ${errorMessage}` },
         { status: response.status }
       );
     }
@@ -91,7 +98,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('OpenAI Vision API error:', error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: `Internal server error: ${error instanceof Error ? error.message : 'Unknown error'}` },
       { status: 500 }
     );
   }

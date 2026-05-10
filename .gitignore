@@ -39,6 +39,10 @@ Thumbs.db
 # Logs
 *.log
 
+# Local temporary files
+tmp/
+~$*
+
 # Runtime data
 pids
 *.pid

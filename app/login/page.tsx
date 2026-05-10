@@ -15,33 +15,34 @@ import {
 import { useEffect } from 'react';
 import { useTranslations } from '../hooks/useTranslations';
 
-// Demo user credentials
+// Demo kullanıcı bilgileri
 const DEMO_USERS = [
   {
-    email: 'admin@aivet.com',
+    email: 'admin@patinova.vet',
     password: 'password123',
-    role: 'Administrator',
+    role: 'Yönetici',
     icon: '👨‍💼'
   },
   {
-    email: 'vet@aivet.com',
+    email: 'vet@patinova.vet',
     password: 'password123',
-    role: 'Veterinarian',
+    role: 'Veteriner',
     icon: '👨‍⚕️'
   },
   {
-    email: 'staff@aivet.com',
+    email: 'staff@patinova.vet',
     password: 'password123',
-    role: 'Staff',
+    role: 'Personel',
     icon: '👤'
   },
   {
-    email: 'receptionist@aivet.com',
+    email: 'receptionist@patinova.vet',
     password: 'password123',
-    role: 'Receptionist',
+    role: 'Resepsiyonist',
     icon: '📞'
   }
 ];
+
 
 export default function LoginPage() {
   const { t } = useTranslations();

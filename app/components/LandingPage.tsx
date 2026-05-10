@@ -14,7 +14,7 @@ export default function LandingPage() {
           <PawPrint className="h-12 w-12 text-white" />
         </div>
         <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-          AI Vet
+          PatiNova Vet
         </h1>
         <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto">
           AI-Powered Veterinary Clinic Management System

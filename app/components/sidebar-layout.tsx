@@ -7,7 +7,7 @@ import { signOut, useSession } from 'next-auth/react';
 import { useTranslations } from '../hooks/useTranslations';
 import { useSettings } from '../contexts/SettingsContext';
 import { usePermissions } from '../../hooks/usePermissions';
-import LanguageSwitcher from './LanguageSwitcher';
+
 import { 
   PawPrint, 
   Calendar, 
@@ -112,7 +112,7 @@ export default function SidebarLayout({ children, title, description }: SidebarL
         <div className="flex items-center justify-center w-full">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading translations...</p>
+            <p className="mt-4 text-gray-600">Çeviriler yükleniyor...</p>
           </div>
         </div>
       </div>
@@ -236,12 +236,7 @@ export default function SidebarLayout({ children, title, description }: SidebarL
           </div>
         </div>
 
-        {/* Language Switcher */}
-        <div className="px-3 py-4 border-t border-gray-200">
-          <div className="px-3">
-            <LanguageSwitcher />
-          </div>
-        </div>
+
 
         {/* User Profile */}
         <div className="px-3 py-4 border-t border-gray-200">
@@ -306,7 +301,7 @@ export default function SidebarLayout({ children, title, description }: SidebarL
               <button className="p-2 text-gray-400 hover:text-gray-600">
                 <Bell className="h-5 w-5" />
               </button>
-              <LanguageSwitcher />
+
               <div className="relative" ref={mobileProfileMenuRef}>
                 <button
                   onClick={() => setMobileProfileMenuOpen(!mobileProfileMenuOpen)}
@@ -324,7 +319,7 @@ export default function SidebarLayout({ children, title, description }: SidebarL
                     <div className="py-1">
                       <div className="px-4 py-2 border-b border-gray-200">
                         <p className="text-sm font-medium text-gray-900">{session?.user?.name || t('auth.veterinarian')}</p>
-                        <p className="text-xs text-gray-600">{session?.user?.email || 'vet@aivet.com'}</p>
+                        <p className="text-xs text-gray-600">{session?.user?.email || 'vet@patinova.vet'}</p>
                       </div>
                       <Link
                         href="/profile"

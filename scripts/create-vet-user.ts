@@ -11,11 +11,11 @@ import bcrypt from 'bcryptjs';
 async function createVetUser() {
   try {
     await dbConnect();
-    console.log('Connected to database');
+    console.log('Veritabanına bağlanıldı');
 
-    const email = 'vet@aivet.com';
+    const email = 'vet@patinova.vet';
     const password = 'password123';
-    const name = 'Dr. Sarah Mitchell';
+    const name = 'Dr. Aylin Öztürk';
     const role = 'veterinarian';
 
     // Hash the password
@@ -30,7 +30,7 @@ async function createVetUser() {
       existingUser.password = hashedPassword;
       existingUser.name = name;
       existingUser.role = role;
-      existingUser.specialization = 'Small Animals';
+      existingUser.specialization = 'Küçük Hayvanlar';
       existingUser.licenseNumber = 'VET-2024-001';
       await existingUser.save();
       console.log(`✅ Updated existing user: ${email}`);
@@ -41,7 +41,7 @@ async function createVetUser() {
         name,
         password: hashedPassword,
         role,
-        specialization: 'Small Animals',
+        specialization: 'Küçük Hayvanlar',
         licenseNumber: 'VET-2024-001',
       });
       await user.save();

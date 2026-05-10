@@ -1,253 +1,255 @@
-# PatiNova Vet - Veterinary Clinic Management System
+# PatiNova Vet - Veteriner Klinik Yönetim Sistemi 🐾
 
-A comprehensive, AI-powered veterinary clinic management software built with Next.js, TypeScript, and Tailwind CSS. This system provides veterinary professionals with tools to manage pets, owners, appointments, medical reports, and access AI-powered veterinary assistance.
+Yapay zeka destekli, kapsamlı bir veteriner klinik yönetim yazılımı. Next.js, TypeScript ve Tailwind CSS ile geliştirilmiştir. Veteriner profesyonellerine hayvan, sahip, randevu, tıbbi rapor yönetimi ve AI destekli veteriner asistanlığı araçları sunar.
 
-## 🐾 Features
+## 🐾 Özellikler
 
-### 🔐 Authentication & Security
-- **Secure Login System**: Professional authentication with email/password
-- **Protected Routes**: All sensitive pages require authentication
-- **Session Management**: Persistent login state with secure cookies
-- **Role-based Access**: Veterinarian, Admin, Staff, and Receptionist roles
+### 🔐 Kimlik Doğrulama ve Güvenlik
+- **Güvenli Giriş Sistemi**: E-posta/şifre ile profesyonel kimlik doğrulama
+- **Korumalı Rotalar**: Tüm hassas sayfalar için kimlik doğrulama gerektirir
+- **Oturum Yönetimi**: Güvenli çerezlerle kalıcı giriş durumu
+- **Rol Tabanlı Erişim**: Veteriner, Yönetici, Personel ve Resepsiyonist rolleri
 
-### 🎨 Modern User Interface
-- **Vertical Sidebar Navigation**: Professional left sidebar layout optimized for veterinary workflows
-- **Responsive Design**: Mobile-first design with collapsible sidebar for mobile devices
-- **Clean Dashboard**: Modern card-based layout with statistics and quick actions
-- **Consistent Navigation**: Unified sidebar across all protected pages
+### 🎨 Modern Kullanıcı Arayüzü
+- **Dikey Kenar Çubuğu**: Veteriner iş akışları için optimize edilmiş profesyonel yan menü
+- **Duyarlı Tasarım**: Mobil cihazlara uyumlu, daraltılabilir kenar çubuğu
+- **Temiz Panel**: İstatistikler ve hızlı işlemlerle modern kart tabanlı düzen
+- **Tutarlı Navigasyon**: Tüm korumalı sayfalarda birleşik kenar çubuğu
 
-### Core Management
-- **Pet Management**: Complete pet records with species, breed, medical history, vaccinations, and owner information
-- **Owner Management**: Track pet owners with contact details and multiple pets per owner
-- **Appointment Scheduling**: Advanced appointment booking system with time slot management for checkups, vaccinations, surgeries, grooming, and more
-- **Medical Reports**: Comprehensive reporting system for lab results, diagnostics, treatment records, and vaccination records
+### Temel Yönetim
+- **Hayvan Yönetimi**: Tür, ırk, tıbbi geçmiş, aşılar ve sahip bilgileriyle eksiksiz hayvan kayıtları
+- **Sahip Yönetimi**: İletişim bilgileri ve sahip başına birden fazla hayvan takibi
+- **Randevu Planlama**: Kontrol, aşılama, ameliyat, bakım ve daha fazlası için gelişmiş randevu sistemi
+- **Tıbbi Raporlar**: Laboratuvar sonuçları, tanılar, tedavi kayıtları ve aşı kayıtları için kapsamlı raporlama
 
-### AI-Powered Assistance
-- **Veterinary AI Assistant**: Intelligent chatbot for symptom analysis, treatment suggestions, and veterinary research
-- **Smart Recommendations**: AI-driven insights for pet care and treatment planning
-- **Drug Interaction Checking**: Automated medication safety verification for pets
-- **Medical Image Analysis**: AI-powered X-ray, ultrasound, and diagnostic image analysis
-- **Risk Assessment**: AI-based health risk prediction for pets
+### 🤖 Yapay Zeka Destekli Özellikler
+- **Veteriner AI Asistanı**: Semptom analizi, tedavi önerileri ve veteriner araştırması için akıllı sohbet botu
+- **Akıllı Öneriler**: Hayvan bakımı ve tedavi planlaması için AI tabanlı içgörüler
+- **İlaç Etkileşim Kontrolü**: Hayvanlar için otomatik ilaç güvenliği doğrulama
+- **Tıbbi Görüntü Analizi**: Röntgen, ultrason ve tanı görüntülerinin AI ile analizi
+- **Risk Değerlendirmesi**: Hayvanlar için AI tabanlı sağlık riski tahminleri
+- **Sağlık Trend Analizi**: Popülasyon sağlığı trendlerini izleme ve tahminler
+- **Randevu Optimizasyonu**: AI ile randevu planlama optimizasyonu
+- **Sesli Giriş**: Sesli veri girişi desteği
 
-### User Experience
-- **Intuitive Navigation**: Vertical sidebar with clear icons and labels
-- **Quick Actions**: Easy access to add pets, schedule appointments, and generate reports
-- **Mobile Optimized**: Responsive design that works on all devices
-- **Multi-language Support**: Internationalization ready
+## 🛠️ Teknoloji Yığını
 
-## 🛠️ Technology Stack
-
-### Core Framework
-- **Next.js**: 15.5.0 (with App Router)
+### Çekirdek Framework
+- **Next.js**: 16.2.6 (App Router ile)
 - **React**: 19.2.1
 - **TypeScript**: ^5
-- **Build Tool**: Turbopack (built into Next.js 15)
+- **Build Tool**: Turbopack (Next.js 16 yerleşik)
 
-### Authentication & Database
+### Kimlik Doğrulama ve Veritabanı
 - **NextAuth.js**: ^4.24.13
 - **Mongoose**: ^9.0.0
 - **MongoDB**: ^6.18.0
-- **@auth/mongodb-adapter**: ^3.10.0
 - **bcryptjs**: ^3.0.2
 
-### UI & Styling
+### UI ve Stil
 - **Tailwind CSS**: ^4
 - **Lucide React**: ^0.555.0
 - **React Hot Toast**: ^2.6.0
 
-### Additional Libraries
-- **next-intl**: ^4.3.6 (internationalization)
+### Ek Kütüphaneler
 - **html2canvas**: ^1.4.1
 - **jspdf**: ^3.0.2
 - **cookies-next**: ^6.1.0
 
-## 📁 Project Structure
+## 📁 Proje Yapısı
 
 ```
-ai-vet/
+patinova-vet/
 ├── app/                          # Next.js App Router
-│   ├── page.tsx                 # Main Dashboard (Protected)
-│   ├── login/                   # Authentication
-│   ├── pets/                    # Pet Management (Protected)
-│   │   ├── page.tsx            # Pets List
-│   │   ├── new/                # Add New Pet
-│   │   └── [id]/               # Pet Details & Edit
-│   ├── appointments/            # Appointment Management (Protected)
-│   ├── reports/                 # Medical Reports (Protected)
-│   ├── ai-assistant/            # AI Veterinary Assistant (Protected)
-│   ├── ai-treatment-recommendations/
-│   ├── ai-drug-interaction/
-│   ├── ai-medical-image/
-│   ├── ai-risk-assessment/
-│   ├── ai-health-trends/
-│   ├── ai-health-analytics/
-│   ├── components/              # Reusable Components
-│   └── api/                     # API Routes
-│       ├── pets/               # Pet CRUD operations
-│       ├── appointments/       # Appointment management
-│       ├── reports/            # Report management
-│       └── ai/                 # AI service endpoints
-├── models/                      # MongoDB Models
-│   ├── Pet.ts                  # Pet schema (species, breed, owner, vaccinations)
-│   ├── Appointment.ts          # Appointment schema
-│   ├── Report.ts               # Medical report schema
-│   └── User.ts                 # User schema (veterinarian, staff)
-├── lib/                         # Utilities
-├── messages/                    # i18n translations
-└── scripts/                     # Utility scripts
+│   ├── page.tsx                 # Ana Panel (Korumalı)
+│   ├── login/                   # Kimlik Doğrulama
+│   ├── pets/                    # Hayvan Yönetimi (Korumalı)
+│   │   ├── page.tsx            # Hayvan Listesi
+│   │   ├── new/                # Yeni Hayvan Ekle
+│   │   └── [id]/               # Hayvan Detayları ve Düzenleme
+│   ├── owners/                  # Sahip Yönetimi (Korumalı)
+│   ├── appointments/            # Randevu Yönetimi (Korumalı)
+│   ├── reports/                 # Tıbbi Raporlar (Korumalı)
+│   ├── ai-assistant/            # AI Veteriner Asistanı (Korumalı)
+│   ├── ai-treatment-recommendations/  # AI Tedavi Planları
+│   ├── ai-drug-interaction/     # AI İlaç Etkileşimi
+│   ├── ai-medical-image/        # AI Tıbbi Görüntü Analizi
+│   ├── ai-risk-assessment/      # AI Risk Değerlendirmesi
+│   ├── ai-health-trends/        # AI Sağlık Trendleri
+│   ├── ai-health-analytics/     # AI Sağlık Analitiği
+│   ├── ai-appointment-optimizer/ # AI Randevu Optimizasyonu
+│   ├── ai-voice-input/          # AI Sesli Giriş
+│   ├── ai-settings/             # AI Model Ayarları
+│   ├── components/              # Yeniden Kullanılabilir Bileşenler
+│   └── api/                     # API Rotaları
+│       ├── pets/               # Hayvan CRUD işlemleri
+│       ├── appointments/       # Randevu yönetimi
+│       ├── reports/            # Rapor yönetimi
+│       └── ai/                 # AI servis uç noktaları
+├── models/                      # MongoDB Modelleri
+│   ├── Pet.ts                  # Hayvan şeması
+│   ├── Owner.ts                # Sahip şeması
+│   ├── Appointment.ts          # Randevu şeması
+│   ├── Report.ts               # Tıbbi rapor şeması
+│   ├── User.ts                 # Kullanıcı şeması
+│   └── AIModel.ts              # AI model şeması
+├── lib/                         # Yardımcı Araçlar
+├── messages/                    # Türkçe dil dosyaları
+└── scripts/                     # Yardımcı Betikler
 ```
 
-## 🚀 Getting Started
+## 🚀 Başlangıç
 
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-- MongoDB database (local or cloud)
+### Gereksinimler
+- Node.js 18+
+- npm veya yarn
+- MongoDB veritabanı (yerel veya bulut)
 
-### Installation
+### Kurulum
 
-1. **Clone the repository**
+1. **Depoyu klonlayın**
    ```bash
-   git clone <repository-url>
-   cd ai-vet
+   git clone <repo-url>
+   cd patinova-vet
    ```
 
-2. **Install dependencies**
+2. **Bağımlılıkları yükleyin**
    ```bash
    npm install
    ```
 
-3. **Configure environment variables**
-   ```bash
-   cp .env.local.example .env.local
-   ```
-   Edit `.env.local` and add your MongoDB connection string:
-   ```
-   MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/ai-vet
-   NEXTAUTH_URL=http://localhost:3000
+3. **Ortam değişkenlerini yapılandırın**
+   `.env.local` dosyası oluşturun:
+   ```env
+   MONGODB_URI=mongodb://127.0.0.1:27017/patinova-vet
+   NEXTAUTH_URL=http://localhost:3001
    NEXTAUTH_SECRET=your-secret-key-here
+   OPENAI_API_KEY=sk-your-api-key
    ```
 
-4. **Seed the database**
+4. **Veritabanını doldurun**
    ```bash
    npm run seed
    ```
 
-5. **Run the development server**
+5. **Geliştirme sunucusunu başlatın**
    ```bash
-   npm run dev
+   npm run dev -- --port 3001
    ```
 
-6. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
+6. **Tarayıcınızı açın**
+   [http://localhost:3001](http://localhost:3001) adresine gidin
 
-### 🔐 Login Credentials
+### 🔐 Giriş Bilgileri
 
-**Demo Account:**
-- **Email**: `vet@aivet.com`
-- **Password**: `password123`
+| Rol | E-posta | Şifre |
+|-----|---------|-------|
+| **Veteriner** | `vet@patinova.vet` | `password123` |
+| **Yönetici** | `admin@patinova.vet` | `password123` |
+| **Personel** | `staff@patinova.vet` | `password123` |
+| **Resepsiyonist** | `receptionist@patinova.vet` | `password123` |
 
-### Available Scripts
+### Kullanılabilir Betikler
 
-- `npm run dev` - Start development server with Turbopack
-- `npm run build` - Build for production with Turbopack
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run seed` - Seed database with sample data
+| Komut | Açıklama |
+|-------|----------|
+| `npm run dev` | Turbopack ile geliştirme sunucusu |
+| `npm run build` | Üretim için derleme |
+| `npm run start` | Üretim sunucusu |
+| `npm run lint` | ESLint çalıştır |
+| `npm run seed` | Veritabanını örnek verilerle doldur |
 
-## 🎯 Key Pages
+## 🎯 Temel Sayfalar
 
-### Dashboard (`/`)
-- Overview of clinic statistics
-- Recent activity feed
-- Upcoming appointments
-- Quick actions
+### Panel (`/`)
+- Klinik istatistiklerine genel bakış
+- Son aktivite akışı
+- Yaklaşan randevular
+- Hızlı işlemler
 
-### Pets (`/pets`)
-- Pet directory with search and filtering by species
-- Pet status management (active, inactive, deceased)
-- Quick access to pet records
-- Owner contact information
+### Hayvanlar (`/pets`)
+- Tür bazlı arama ve filtreleme ile hayvan dizini
+- Hayvan durum yönetimi (aktif, pasif, vefat)
+- Hayvan kayıtlarına hızlı erişim
 
-### Appointments (`/appointments`)
-- Daily appointment schedule
-- Appointment types: Consultation, Checkup, Vaccination, Surgery, Grooming, Dental, Emergency
-- Status tracking (scheduled, confirmed, in-progress, completed, cancelled, no-show)
-- Doctor assignment
+### Randevular (`/appointments`)
+- Günlük randevu takvimi
+- Randevu türleri: Muayene, Kontrol, Aşı, Ameliyat, Bakım, Diş, Acil
+- Durum takibi (planlandı, onaylandı, devam ediyor, tamamlandı, iptal, gelmedi)
 
-### Medical Reports (`/reports`)
-- Lab results, diagnostics, treatment records
-- Vaccination records
-- Priority-based organization
-- PDF generation and download
+### Tıbbi Raporlar (`/reports`)
+- Laboratuvar sonuçları, tanılar, tedavi kayıtları
+- Aşı kayıtları
+- Öncelik bazlı organizasyon
+- PDF oluşturma ve indirme
 
-### AI Assistant (`/ai-assistant`)
-- Veterinary query assistance
-- Pet symptom analysis
-- Treatment research
-- Drug interaction checking
+### AI Asistan (`/ai-assistant`)
+- Veteriner soru yanıtlama
+- Hayvan semptom analizi
+- Tedavi araştırması
+- İlaç etkileşim kontrolü
 
-## 🐾 Pet Species Supported
+## 🐾 Desteklenen Hayvan Türleri
 
-- 🐕 Dogs
-- 🐱 Cats
-- 🦜 Birds
-- 🐰 Rabbits
-- 🐹 Hamsters
-- 🐠 Fish
-- 🦎 Reptiles
-- 🐴 Horses
-- Other exotic pets
+- 🐕 Köpekler
+- 🐱 Kediler
+- 🦜 Kuşlar
+- 🐰 Tavşanlar
+- 🐹 Hamsterlar
+- 🐠 Balıklar
+- 🦎 Sürüngenler
+- 🐴 Atlar
+- Diğer egzotik hayvanlar
 
-## 🔧 Configuration
+## 🔧 Yapılandırma
 
-### MongoDB Connection
-The system uses MongoDB for data storage. Configure your connection string in `.env.local`:
+### MongoDB Bağlantısı
+Sistem veri depolama için MongoDB kullanır. `.env.local` dosyasında bağlantı dizginizi yapılandırın:
 ```
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/ai-vet
+MONGODB_URI=mongodb://127.0.0.1:27017/patinova-vet
 ```
 
-### AI Models
-Configure AI models in the AI Settings page for features like:
-- Symptom analysis
-- Treatment recommendations
-- Drug interaction checking
-- Medical image analysis
+### AI Modelleri
+AI Ayarları sayfasından şu özellikler için AI modellerini yapılandırın:
+- Semptom analizi
+- Tedavi önerileri
+- İlaç etkileşim kontrolü
+- Tıbbi görüntü analizi
 
-## 📱 Responsive Design
+## 📱 Duyarlı Tasarım
 
-The application is fully responsive and optimized for:
-- **Desktop**: Full sidebar with expanded navigation
-- **Tablet**: Adaptive sidebar with touch-friendly controls
-- **Mobile**: Collapsible sidebar with mobile-optimized layout
+Uygulama tam duyarlıdır ve şu cihazlar için optimize edilmiştir:
+- **Masaüstü**: Genişletilmiş navigasyonla tam kenar çubuğu
+- **Tablet**: Dokunmaya uygun kontrollerle uyarlanabilir kenar çubuğu
+- **Mobil**: Mobil için optimize edilmiş daraltılabilir kenar çubuğu
 
-## 🔒 Security Features
+## 🔒 Güvenlik Özellikleri
 
-- **Authentication Required**: All sensitive pages protected
-- **Form Validation**: Client and server-side validation
-- **Secure Routing**: Protected route implementation
-- **Session Management**: Secure cookie handling
-- **Middleware Protection**: Server-level route protection
+- **Kimlik Doğrulama Gerekli**: Tüm hassas sayfalar korumalı
+- **Form Doğrulama**: İstemci ve sunucu tarafı doğrulama
+- **Güvenli Yönlendirme**: Korumalı rota uygulaması
+- **Oturum Yönetimi**: Güvenli çerez yönetimi
+- **Middleware Koruması**: Sunucu seviyesinde rota koruması
 
-## 🚀 Deployment
+## 🚀 Dağıtım
 
-### Vercel (Recommended)
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Add environment variables in Vercel dashboard
-4. Deploy automatically on every push
+### Vercel (Önerilen)
+1. Kodunuzu GitHub'a gönderin
+2. Deponuzu Vercel'e bağlayın
+3. Vercel panelinde ortam değişkenlerini ekleyin
+4. Her gönderide otomatik dağıtım
 
-### Other Platforms
-The application can be deployed to any platform that supports Node.js:
+### Diğer Platformlar
+Uygulama Node.js destekleyen herhangi bir platforma dağıtılabilir:
 - Netlify
 - AWS
 - Google Cloud
 - DigitalOcean
 
-## 📄 License
+## 📄 Lisans
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+Bu proje MIT Lisansı altında lisanslanmıştır.
 
 ---
 
-Built with ❤️ for veterinary professionals
+PatiNova Vet ❤️ ile veteriner profesyonelleri için geliştirilmiştir.

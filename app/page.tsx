@@ -8,7 +8,7 @@ import ProtectedRoute from './protected-route';
 import SidebarLayout from './components/sidebar-layout';
 import { useTranslations } from './hooks/useTranslations';
 import { useSettings } from './contexts/SettingsContext';
-import { useLanguage } from './contexts/LanguageContext';
+
 import { 
   PawPrint, 
   Calendar, 
@@ -53,7 +53,7 @@ export default function DashboardPage() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { t, translationsLoaded } = useTranslations();
-  const { currentLanguage } = useLanguage();
+
   const { settings } = useSettings();
 
   const [stats, setStats] = useState<DashboardStats[]>([]);
@@ -114,7 +114,7 @@ export default function DashboardPage() {
       setStats(translatedStats);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentLanguage, translationsLoaded, rawStatsData]);
+  }, [translationsLoaded, rawStatsData]);
 
   // Fetch dashboard data
   useEffect(() => {
@@ -192,11 +192,18 @@ export default function DashboardPage() {
       }
     };
 
-    // Only fetch if translations are loaded and we haven't fetched yet
-    if (translationsLoaded && !dataFetchedRef.current) {
+    // Only fetch if authenticated, translations are loaded and we haven't fetched yet
+    if (status === 'authenticated' && translationsLoaded && !dataFetchedRef.current) {
       fetchDashboardData();
     }
-  }, [translationsLoaded]);
+  }, [status, translationsLoaded]);
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (status === 'unauthenticated') {
+      router.push('/login');
+    }
+  }, [status, router]);
 
   // Show loading while checking authentication
   if (status === 'loading' || !translationsLoaded) {
@@ -210,9 +217,7 @@ export default function DashboardPage() {
     );
   }
 
-  // Redirect to login if not authenticated
   if (status === 'unauthenticated') {
-    router.push('/login');
     return null;
   }
 
@@ -221,7 +226,7 @@ export default function DashboardPage() {
     <ProtectedRoute>
       <SidebarLayout 
         title={t('navigation.dashboard')} 
-        description="Welcome to your AI-powered veterinary clinic management dashboard"
+        description="Yapay zeka destekli veteriner klinik yönetim panelinize hoş geldiniz"
       >
         <div className="space-y-8">
           {/* Welcome Section */}

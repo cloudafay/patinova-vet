@@ -231,6 +231,12 @@ export default function AIMedicalImagePage() {
     }
   };
 
+  // Helper to check if assessment is abnormal (handles both TR and EN)
+  const isAbnormal = (assessment: string) => {
+    const lower = assessment?.toLowerCase() || '';
+    return lower === 'abnormal' || lower === 'anormal';
+  };
+
   // Parse AI response into structured format
   const parseImageAnalysisResult = (aiResponse: string) => {
     try {
@@ -251,20 +257,20 @@ export default function AIMedicalImagePage() {
       for (const line of lines) {
         const lowerLine = line.toLowerCase();
         
-        if (lowerLine.includes('abnormal') || lowerLine.includes('finding')) {
+        if (lowerLine.includes('abnormal') || lowerLine.includes('finding') || lowerLine.includes('anormal') || lowerLine.includes('bulgu')) {
           findings.push({
-            type: 'Finding',
+            type: 'Bulgu',
             description: line.trim(),
-            severity: lowerLine.includes('critical') ? 'critical' : 
-                     lowerLine.includes('major') ? 'high' : 'minor',
+            severity: lowerLine.includes('critical') || lowerLine.includes('kritik') ? 'kritik' :
+                     lowerLine.includes('major') || lowerLine.includes('yüksek') ? 'yüksek' : 'düşük',
             confidence: Math.floor(Math.random() * 20) + 70
           });
         }
         
         if (lowerLine.includes('normal')) {
           overallAssessment = 'Normal';
-        } else if (lowerLine.includes('abnormal')) {
-          overallAssessment = 'Abnormal';
+        } else if (lowerLine.includes('abnormal') || lowerLine.includes('anormal')) {
+          overallAssessment = 'Anormal';
         }
         
         if (lowerLine.includes('confidence') || lowerLine.includes('%')) {
@@ -279,29 +285,29 @@ export default function AIMedicalImagePage() {
         overallAssessment,
         confidence,
         findings: findings.length > 0 ? findings : [{
-          type: 'Analysis Complete',
-          description: 'AI analysis completed successfully',
+          type: 'Analiz Tamamlandı',
+          description: 'AI analizi başarıyla tamamlandı',
           severity: 'normal',
           confidence: confidence
         }],
         recommendations: [
-          'Review findings with healthcare professional',
-          'Follow up as clinically indicated',
-          'Consider additional imaging if symptoms persist'
+          'Bulguları veteriner hekim ile değerlendirin',
+          'Klinik olarak uygun görüldüğünde takip yapın',
+          'Belirtiler devam ederse ek görüntüleme yapılmasını değerlendirin'
         ]
       };
     } catch (error) {
       console.error('Error parsing AI response:', error);
       return {
-        overallAssessment: 'Analysis Error',
+        overallAssessment: 'Analiz Hatası',
         confidence: 0,
         findings: [{
-          type: 'Error',
-          description: 'Unable to parse AI response',
-          severity: 'error',
+          type: 'Hata',
+          description: 'AI yanıtı ayrıştırılamadı',
+          severity: 'hata',
           confidence: 0
         }],
-        recommendations: ['Please try the analysis again']
+        recommendations: ['Lütfen analizi tekrar deneyin']
       };
     }
   };
@@ -313,7 +319,7 @@ export default function AIMedicalImagePage() {
         <div className="min-h-screen bg-gray-50 flex items-center justify-center">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading translations...</p>
+            <p className="mt-4 text-gray-600">Çeviriler yükleniyor...</p>
           </div>
         </div>
       </ProtectedRoute>
@@ -664,26 +670,26 @@ export default function AIMedicalImagePage() {
                         <div className="space-y-4">
                           <div className={`p-3 rounded-lg ${
                             aiAnalysisResult.overallAssessment === 'Normal' ? 'bg-green-50' :
-                            aiAnalysisResult.overallAssessment === 'Abnormal' ? 'bg-red-50' : 'bg-yellow-50'
+                            isAbnormal(aiAnalysisResult.overallAssessment) ? 'bg-red-50' : 'bg-yellow-50'
                           }`}>
                             <div className="flex items-center space-x-2 mb-2">
                               {aiAnalysisResult.overallAssessment === 'Normal' ? (
                                 <CheckCircle className="w-4 h-4 text-green-500" />
-                              ) : aiAnalysisResult.overallAssessment === 'Abnormal' ? (
+                              ) : isAbnormal(aiAnalysisResult.overallAssessment) ? (
                                 <AlertTriangle className="w-4 h-4 text-red-500" />
                               ) : (
                                 <Info className="w-4 h-4 text-yellow-500" />
                               )}
                               <span className={`font-medium ${
                                 aiAnalysisResult.overallAssessment === 'Normal' ? 'text-green-900' :
-                                aiAnalysisResult.overallAssessment === 'Abnormal' ? 'text-red-900' : 'text-yellow-900'
+                                isAbnormal(aiAnalysisResult.overallAssessment) ? 'text-red-900' : 'text-yellow-900'
                               }`}>
                                 {aiAnalysisResult.overallAssessment} {t('ai.medicalImage.assessment')}
                               </span>
                             </div>
                             <p className={`text-sm ${
                               aiAnalysisResult.overallAssessment === 'Normal' ? 'text-green-700' :
-                              aiAnalysisResult.overallAssessment === 'Abnormal' ? 'text-red-700' : 'text-yellow-700'
+                              isAbnormal(aiAnalysisResult.overallAssessment) ? 'text-red-700' : 'text-yellow-700'
                             }`}>
                               {t('ai.medicalImage.aiConfidence', { confidence: aiAnalysisResult.confidence })}
                             </p>
@@ -712,9 +718,9 @@ export default function AIMedicalImagePage() {
                           <div className="flex items-center justify-between mb-2">
                             <h4 className="font-medium text-gray-900">{finding.type} #{index + 1}</h4>
                             <span className={`px-2 py-1 rounded-full text-xs ${
-                              finding.severity === 'critical' ? 'bg-red-100 text-red-800' :
-                              finding.severity === 'high' ? 'bg-orange-100 text-orange-800' :
-                              finding.severity === 'minor' ? 'bg-yellow-100 text-yellow-800' :
+                              finding.severity === 'critical' || finding.severity === 'kritik' ? 'bg-red-100 text-red-800' :
+                              finding.severity === 'high' || finding.severity === 'yüksek' ? 'bg-orange-100 text-orange-800' :
+                              finding.severity === 'minor' || finding.severity === 'düşük' ? 'bg-yellow-100 text-yellow-800' :
                               'bg-green-100 text-green-800'
                             }`}>
                               {finding.severity}
@@ -835,26 +841,26 @@ export default function AIMedicalImagePage() {
                     <div className="space-y-4">
                       <div className={`p-3 rounded-lg ${
                         aiAnalysisResult.overallAssessment === 'Normal' ? 'bg-green-50' :
-                        aiAnalysisResult.overallAssessment === 'Abnormal' ? 'bg-red-50' : 'bg-yellow-50'
+                        isAbnormal(aiAnalysisResult.overallAssessment) ? 'bg-red-50' : 'bg-yellow-50'
                       }`}>
                         <div className="flex items-center space-x-2 mb-2">
                           {aiAnalysisResult.overallAssessment === 'Normal' ? (
                             <CheckCircle className="w-4 h-4 text-green-500" />
-                          ) : aiAnalysisResult.overallAssessment === 'Abnormal' ? (
+                          ) : isAbnormal(aiAnalysisResult.overallAssessment) ? (
                             <AlertTriangle className="w-4 h-4 text-red-500" />
                           ) : (
                             <Info className="w-4 h-4 text-yellow-500" />
                           )}
                           <span className={`font-medium ${
                             aiAnalysisResult.overallAssessment === 'Normal' ? 'text-green-900' :
-                            aiAnalysisResult.overallAssessment === 'Abnormal' ? 'text-red-900' : 'text-yellow-900'
+                            isAbnormal(aiAnalysisResult.overallAssessment) ? 'text-red-900' : 'text-yellow-900'
                           }`}>
                             {aiAnalysisResult.overallAssessment} {t('ai.medicalImage.assessment')}
                           </span>
                         </div>
                         <p className={`text-sm ${
                           aiAnalysisResult.overallAssessment === 'Normal' ? 'text-green-700' :
-                          aiAnalysisResult.overallAssessment === 'Abnormal' ? 'text-red-700' : 'text-yellow-700'
+                          isAbnormal(aiAnalysisResult.overallAssessment) ? 'text-red-700' : 'text-yellow-700'
                         }`}>
                           {t('ai.medicalImage.aiConfidence', { confidence: aiAnalysisResult.confidence })}
                         </p>
@@ -883,9 +889,9 @@ export default function AIMedicalImagePage() {
                       <div className="flex items-center justify-between mb-2">
                         <h4 className="font-medium text-gray-900">{finding.type} #{index + 1}</h4>
                         <span className={`px-2 py-1 rounded-full text-xs ${
-                          finding.severity === 'critical' ? 'bg-red-100 text-red-800' :
-                          finding.severity === 'high' ? 'bg-orange-100 text-orange-800' :
-                          finding.severity === 'minor' ? 'bg-yellow-100 text-yellow-800' :
+                          finding.severity === 'critical' || finding.severity === 'kritik' ? 'bg-red-100 text-red-800' :
+                          finding.severity === 'high' || finding.severity === 'yüksek' ? 'bg-orange-100 text-orange-800' :
+                          finding.severity === 'minor' || finding.severity === 'düşük' ? 'bg-yellow-100 text-yellow-800' :
                           'bg-green-100 text-green-800'
                         }`}>
                           {finding.severity}
@@ -954,17 +960,17 @@ export default function AIMedicalImagePage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                   <div className={`text-center p-4 rounded-lg ${
                     aiAnalysisResult.overallAssessment === 'Normal' ? 'bg-green-50' :
-                    aiAnalysisResult.overallAssessment === 'Abnormal' ? 'bg-red-50' : 'bg-yellow-50'
+                    isAbnormal(aiAnalysisResult.overallAssessment) ? 'bg-red-50' : 'bg-yellow-50'
                   }`}>
                     <div className={`text-2xl font-bold ${
                       aiAnalysisResult.overallAssessment === 'Normal' ? 'text-green-600' :
-                      aiAnalysisResult.overallAssessment === 'Abnormal' ? 'text-red-600' : 'text-yellow-600'
+                      isAbnormal(aiAnalysisResult.overallAssessment) ? 'text-red-600' : 'text-yellow-600'
                     }`}>
                       {aiAnalysisResult.overallAssessment}
                     </div>
                     <div className={`text-sm ${
                       aiAnalysisResult.overallAssessment === 'Normal' ? 'text-green-800' :
-                      aiAnalysisResult.overallAssessment === 'Abnormal' ? 'text-red-800' : 'text-yellow-800'
+                      isAbnormal(aiAnalysisResult.overallAssessment) ? 'text-red-800' : 'text-yellow-800'
                     }`}>
                       {t('ai.medicalImage.overallAssessment')}
                     </div>

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslations } from '../hooks/useTranslations';
 import { useSettings } from '../contexts/SettingsContext';
-import { useLanguage } from '../contexts/LanguageContext';
+
 import { usePermissions } from '../../hooks/usePermissions';
 import ProtectedRoute from '../protected-route';
 import SidebarLayout from '../components/sidebar-layout';
@@ -72,7 +72,6 @@ const daysOfWeek = [
 export default function SettingsPage() {
   const { t, translationsLoaded } = useTranslations();
   const { settings, loading, updateSettings } = useSettings();
-  const { currentLanguage, setLanguage } = useLanguage();
   const { canAccessSettings } = usePermissions();
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -83,10 +82,10 @@ export default function SettingsPage() {
     if (settings) {
       setFormData({
         ...settings,
-        language: currentLanguage // Sync with language context
+        language: 'tr'
       });
     }
-  }, [settings, currentLanguage]);
+  }, [settings]);
 
   // Apply theme changes immediately
   useEffect(() => {
@@ -166,7 +165,7 @@ export default function SettingsPage() {
     } else {
       // Handle language change immediately
       if (name === 'language') {
-        setLanguage(value); // Update language context immediately
+        // Dil sabit: Türkçe
       }
       
       setFormData((prev: any) => ({
@@ -215,7 +214,7 @@ export default function SettingsPage() {
         <div className="min-h-screen bg-gray-50 flex items-center justify-center">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading translations...</p>
+            <p className="mt-4 text-gray-600">Çeviriler yükleniyor...</p>
           </div>
         </div>
       </ProtectedRoute>
@@ -504,20 +503,15 @@ export default function SettingsPage() {
                         <label htmlFor="language" className="block text-sm font-medium text-gray-700 mb-1">
                           {t('settings.language')}
                         </label>
-                        <select
+                        <input
+                          type="text"
                           id="language"
-                          name="language"
-                          value={formData.language || currentLanguage || 'tr'}
-                          onChange={handleInputChange}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        >
-                          <option value="tr">Türkçe</option>
-                          <option value="en">İngilizce</option>
-                          <option value="es">İspanyolca</option>
-                          <option value="fr">Fransızca</option>
-                        </select>
+                          value="🇹🇷 Türkçe"
+                          disabled
+                          className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 text-gray-600 cursor-not-allowed"
+                        />
                         <p className="text-xs text-gray-500 mt-1">
-                          Dil değişiklikleri hemen uygulanır
+                          Sistem dili: Türkçe (sabit)
                         </p>
                       </div>
                     </div>

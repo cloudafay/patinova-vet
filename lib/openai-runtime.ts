@@ -25,11 +25,13 @@ export function createOpenAIChatCompletionBody({
   messages,
   maxTokens,
   temperature,
+  isVision,
 }: {
   model?: string;
   messages: ChatMessage[];
   maxTokens?: number;
   temperature?: number;
+  isVision?: boolean;
 }): Record<string, unknown> {
   const selectedModel = model?.trim() || DEFAULT_OPENAI_MODEL;
   const outputLimit = maxTokens || 4000;
@@ -40,7 +42,10 @@ export function createOpenAIChatCompletionBody({
 
   if (usesCompletionTokenLimit(selectedModel)) {
     body.max_completion_tokens = outputLimit;
-    body.reasoning_effort = outputLimit < 256 ? 'none' : 'medium';
+    // Vision requests don't support reasoning_effort
+    if (!isVision) {
+      body.reasoning_effort = outputLimit < 256 ? 'none' : 'medium';
+    }
     return body;
   }
 
