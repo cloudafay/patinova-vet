@@ -46,9 +46,12 @@ export default function AppointmentsPage() {
   }, []);
 
   const filteredAppointments = appointments.filter(appointment => {
-    const matchesSearch = appointment.patientName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         appointment.doctorName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         appointment.patientId?.toLowerCase().includes(searchTerm.toLowerCase());
+    const petName = appointment.petName || appointment.patientName || '';
+    const vetName = appointment.vetName || appointment.doctorName || '';
+    const petId = appointment.petId || appointment.patientId || '';
+    const matchesSearch = petName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         vetName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         petId.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = filterStatus === 'all' || appointment.status?.toLowerCase() === filterStatus.toLowerCase();
     const matchesDate = filterDate === 'all' || appointment.appointmentDate === filterDate;
     return matchesSearch && matchesStatus && matchesDate;
@@ -130,7 +133,9 @@ export default function AppointmentsPage() {
   };
 
   const handleCancelAppointment = async (appointment: any) => {
-    if (confirm(`Are you sure you want to cancel the appointment for ${appointment.patientName}?`)) {
+    const displayName = appointment.petName || appointment.patientName || 'this pet';
+
+    if (confirm(`Are you sure you want to cancel the appointment for ${displayName}?`)) {
       try {
         const response = await fetch(`/api/appointments/${appointment._id}`, {
           method: 'PUT',
@@ -152,7 +157,7 @@ export default function AppointmentsPage() {
                 : apt
             )
           );
-          alert(`Appointment for ${appointment.patientName} cancelled successfully`);
+          alert(`Appointment for ${displayName} cancelled successfully`);
         } else {
           alert('Failed to cancel appointment. Please try again.');
         }
@@ -164,7 +169,9 @@ export default function AppointmentsPage() {
   };
 
   const handleDeleteAppointment = async (appointment: any) => {
-    if (confirm(`Are you sure you want to permanently delete the appointment for ${appointment.patientName}? This action cannot be undone.`)) {
+    const displayName = appointment.petName || appointment.patientName || 'this pet';
+
+    if (confirm(`Are you sure you want to permanently delete the appointment for ${displayName}? This action cannot be undone.`)) {
       try {
         const response = await fetch(`/api/appointments/${appointment._id}`, {
           method: 'DELETE',
@@ -173,7 +180,7 @@ export default function AppointmentsPage() {
         if (response.ok) {
           // Remove from local state
           setAppointments(prev => prev.filter(apt => apt._id !== appointment._id));
-          alert(`Appointment for ${appointment.patientName} deleted successfully`);
+          alert(`Appointment for ${displayName} deleted successfully`);
         } else {
           alert('Failed to delete appointment. Please try again.');
         }
@@ -318,17 +325,23 @@ export default function AppointmentsPage() {
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
-                {filteredAppointments.map((appointment) => (
-                  <tr key={appointment.id} className="hover:bg-gray-50">
+                {filteredAppointments.map((appointment) => {
+                  const displayPetName = appointment.petName || appointment.patientName || 'N/A';
+                  const displayPetId = appointment.petId || appointment.patientId || 'N/A';
+                  const displayVetName = appointment.vetName || appointment.doctorName || 'N/A';
+                  const displayLocation = appointment.location || 'PatiNova Klinik';
+
+                  return (
+                  <tr key={appointment._id || appointment.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
                           <Users className="h-5 w-5 text-blue-600" />
                         </div>
                         <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">{appointment.patientName}</div>
-                          <div className="text-sm text-gray-500">ID: {appointment.patientId || 'N/A'}</div>
-                          <div className="text-sm text-gray-700">{appointment.doctorName}</div>
+                          <div className="text-sm font-medium text-gray-900">{displayPetName}</div>
+                          <div className="text-sm text-gray-500">ID: {displayPetId}</div>
+                          <div className="text-sm text-gray-700">{displayVetName}</div>
                         </div>
                       </div>
                     </td>
@@ -352,7 +365,7 @@ export default function AppointmentsPage() {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center text-sm text-gray-900">
                         <MapPin className="h-3 w-3 mr-1" />
-                        {appointment.location}
+                        {displayLocation}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
@@ -417,7 +430,8 @@ export default function AppointmentsPage() {
                       </div>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
             )}

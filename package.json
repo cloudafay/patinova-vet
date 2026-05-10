@@ -12,6 +12,7 @@
     "seed": "tsx scripts/seed-db.ts",
     "ai:configure-openai": "tsx scripts/configure-openai-model.ts",
     "settings:localize": "tsx scripts/localize-existing-settings.ts",
+    "appointments:demo": "tsx scripts/ensure-demo-appointments.ts",
     "test:ai-results": "tsx scripts/test-ai-results.ts"
   },
   "dependencies": {

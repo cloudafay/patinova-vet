@@ -364,6 +364,23 @@ async function seedDatabase() {
         status: 'scheduled' as const,
         notes: 'Kısırlaştırma ameliyatı - aç kalması gerekiyor',
         symptoms: []
+      },
+      {
+        petId: createdPets[4].petId,
+        petName: 'Çiko',
+        petSpecies: 'Kuş',
+        petBreed: 'Afrika Gri Papağanı',
+        ownerName: 'Mustafa Arslan',
+        ownerEmail: 'mustafa.arslan@email.com',
+        ownerPhone: '+90-538-555-0501',
+        vetName: 'Dr. Aylin Öztürk',
+        vetEmail: 'vet@patinova.vet',
+        appointmentDate: new Date(Date.now() + 2 * 86400000),
+        appointmentTime: '16:00',
+        appointmentType: 'consultation' as const,
+        status: 'scheduled' as const,
+        notes: 'Tüy ve davranış değerlendirmesi',
+        symptoms: ['Tüy yolma kontrolü']
       }
     ];
 
