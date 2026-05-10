@@ -210,7 +210,9 @@ export default function NewAppointmentPage() {
       });
 
       if (response.ok) {
-        router.push('/appointments');
+        const appointment = await response.json();
+        router.push(`/appointments?created=${appointment._id || Date.now()}`);
+        router.refresh();
       } else {
         const errorData = await response.json();
         console.error('Error creating appointment:', errorData);
