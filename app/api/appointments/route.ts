@@ -3,14 +3,21 @@ import dbConnect from '@/lib/mongodb';
 import Appointment from '@/models/Appointment';
 import { requirePermission } from '@/lib/auth-middleware';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET() {
   try {
     // Check if user can read appointments
     await requirePermission('appointments.canRead');
 
     await dbConnect();
-    const appointments = await Appointment.find({}).sort({ appointmentDate: -1 });
-    return NextResponse.json(appointments);
+    const appointments = await Appointment.find({}).sort({ appointmentDate: -1, createdAt: -1 }).lean();
+    return NextResponse.json(appointments, {
+      headers: {
+        'Cache-Control': 'no-store, max-age=0',
+      },
+    });
   } catch (error: any) {
     console.error('Error fetching appointments:', error);
 
@@ -40,7 +47,12 @@ export async function POST(request: NextRequest) {
     const appointment = new Appointment(body);
     await appointment.save();
     
-    return NextResponse.json(appointment, { status: 201 });
+    return NextResponse.json(appointment, {
+      status: 201,
+      headers: {
+        'Cache-Control': 'no-store, max-age=0',
+      },
+    });
   } catch (error: any) {
     console.error('Error creating appointment:', error);
 

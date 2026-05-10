@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { Suspense, useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { 
   Calendar, 
   Plus, 
@@ -16,8 +17,10 @@ import ProtectedRoute from '../protected-route';
 import SidebarLayout from '../components/sidebar-layout';
 import { useTranslations } from '../hooks/useTranslations';
 
-export default function AppointmentsPage() {
+function AppointmentsPageContent() {
   const { t } = useTranslations();
+  const searchParams = useSearchParams();
+  const appointmentRefreshKey = searchParams.toString();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
   const [filterDate, setFilterDate] = useState('all');
@@ -26,24 +29,34 @@ export default function AppointmentsPage() {
 
   const [appointments, setAppointments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
     const fetchAppointments = async () => {
+      setLoading(true);
+      setLoadError('');
+
       try {
-        const response = await fetch('/api/appointments');
+        const response = await fetch('/api/appointments', { cache: 'no-store' });
         if (response.ok) {
           const data = await response.json();
           setAppointments(data);
+        } else {
+          const errorData = await response.json().catch(() => null);
+          setLoadError(errorData?.error || 'Randevular yüklenemedi.');
+          setAppointments([]);
         }
       } catch (error) {
         console.error('Error fetching appointments:', error);
+        setLoadError('Randevular yüklenirken bir hata oluştu.');
+        setAppointments([]);
       } finally {
         setLoading(false);
       }
     };
 
     fetchAppointments();
-  }, []);
+  }, [appointmentRefreshKey]);
 
   const filteredAppointments = appointments.filter(appointment => {
     const petName = appointment.petName || appointment.patientName || '';
@@ -271,8 +284,10 @@ export default function AppointmentsPage() {
                   className="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="all">{t('appointments.allStatus')}</option>
-                  <option value="confirmed">{t('appointments.upcoming')}</option>
-                  <option value="pending">{t('appointments.upcoming')}</option>
+                  <option value="scheduled">{t('appointments.status.scheduled')}</option>
+                  <option value="confirmed">{t('appointments.status.confirmed')}</option>
+                  <option value="in-progress">{t('appointments.status.inProgress')}</option>
+                  <option value="completed">{t('appointments.status.completed')}</option>
                   <option value="cancelled">{t('appointments.cancelled')}</option>
                 </select>
               </div>
@@ -299,6 +314,10 @@ export default function AppointmentsPage() {
               <div className="text-center py-8">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
                 <p className="text-gray-500 mt-2">{t('appointments.loading')}</p>
+              </div>
+            ) : loadError ? (
+              <div className="text-center py-8">
+                <p className="text-red-600">{loadError}</p>
               </div>
             ) : (
             <table className="min-w-full divide-y divide-gray-200">
@@ -464,5 +483,22 @@ export default function AppointmentsPage() {
         )}
       </SidebarLayout>
     </ProtectedRoute>
+  );
+}
+
+export default function AppointmentsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <p className="mt-4 text-gray-600">Loading...</p>
+          </div>
+        </div>
+      }
+    >
+      <AppointmentsPageContent />
+    </Suspense>
   );
 }
