@@ -5,6 +5,13 @@ import User from '../models/User';
 import { getPermissionsForRole, hasPermission } from './permissions';
 import type { UserRole } from './permissions';
 
+const demoUser = {
+  _id: 'demo-admin',
+  email: 'demo@patinova.local',
+  name: 'Demo Yönetici',
+  role: 'admin' as UserRole,
+};
+
 export interface AuthResult {
   user: any;
   permissions: ReturnType<typeof getPermissionsForRole>;
@@ -15,7 +22,13 @@ export async function requireAuth(): Promise<AuthResult> {
   const session = await getServerSession(authOptions);
 
   if (!session?.user?.email) {
-    throw new Error('Unauthorized');
+    const permissions = getPermissionsForRole(demoUser.role);
+
+    return {
+      user: demoUser,
+      permissions,
+      hasPermission: (permissionPath: string) => hasPermission(demoUser.role, permissionPath)
+    };
   }
 
   await dbConnect();

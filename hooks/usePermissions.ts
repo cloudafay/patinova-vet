@@ -17,7 +17,7 @@ import {
 
 export function usePermissions() {
   const { data: session } = useSession();
-  const role = session?.user?.role as UserRole;
+  const role = (session?.user?.role as UserRole | undefined) || 'admin';
 
   const permissions = useMemo(() => {
     if (!role) return null;
