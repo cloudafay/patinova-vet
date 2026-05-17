@@ -1,7 +1,5 @@
 'use client';
 
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import ProtectedRoute from '../protected-route';
@@ -28,8 +26,6 @@ interface RecentActivity {
 }
 
 export default function ActivityPage() {
-  const { data: session, status } = useSession();
-  const router = useRouter();
   const { t, translationsLoaded } = useTranslations();
 
   const [activities, setActivities] = useState<RecentActivity[]>([]);
@@ -93,8 +89,7 @@ export default function ActivityPage() {
     }
   }, [translationsLoaded]);
 
-  // Show loading while checking authentication
-  if (status === 'loading' || !translationsLoaded) {
+  if (!translationsLoaded) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -103,12 +98,6 @@ export default function ActivityPage() {
         </div>
       </div>
     );
-  }
-
-  // Redirect to login if not authenticated
-  if (status === 'unauthenticated') {
-    router.push('/login');
-    return null;
   }
 
   return (

@@ -1,7 +1,6 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import ProtectedRoute from './protected-route';
@@ -50,8 +49,7 @@ interface UpcomingAppointment {
 }
 
 export default function DashboardPage() {
-  const { data: session, status } = useSession();
-  const router = useRouter();
+  const { data: session } = useSession();
   const { t, translationsLoaded } = useTranslations();
 
   const { settings } = useSettings();
@@ -192,21 +190,12 @@ export default function DashboardPage() {
       }
     };
 
-    // Only fetch if authenticated, translations are loaded and we haven't fetched yet
-    if (status === 'authenticated' && translationsLoaded && !dataFetchedRef.current) {
+    if (translationsLoaded && !dataFetchedRef.current) {
       fetchDashboardData();
     }
-  }, [status, translationsLoaded]);
+  }, [translationsLoaded]);
 
-  // Redirect to login if not authenticated
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/login');
-    }
-  }, [status, router]);
-
-  // Show loading while checking authentication
-  if (status === 'loading' || !translationsLoaded) {
+  if (!translationsLoaded) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
@@ -215,10 +204,6 @@ export default function DashboardPage() {
         </div>
       </div>
     );
-  }
-
-  if (status === 'unauthenticated') {
-    return null;
   }
 
 
